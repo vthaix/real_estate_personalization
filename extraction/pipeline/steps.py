@@ -30,7 +30,9 @@ from real_estate_personalization.extraction.pipeline.run import extract_file, lo
 
 STEPS = ('crawl', 'export', 'test', 'streets', 'extract', 'check', 'publish', 'sample')
 STRUCTURED_SOURCES = ('address_breadcrumb', 'address_old_line', 'address_title')
-BATCH_PATTERNS = ('data_*.json', 'crawl_*.json')
+BATCH_PATTERNS = ('data_*.json', 'crawl_*.json', '[0-9][0-9][0-9][0-9]_*.json')
+# Finished batch files written by the crawler itself (`scrapy crawl realestate`), e.g. 1412_2.json.
+CRAWLER_BATCH = re.compile(r'^\d{4}_\d+\.json$')
 FINGERPRINT = ('address/*.py', 'pipeline/extract.py', 'pipeline/run.py', 'pipeline/candidate*.py', 'rules/*.py',
                'rules/modules/*.json', 'schemas/*.json', 'memory/rule_memory.py', 'agents/validation_agent.py',
                'data/admin/gazetteer.json', 'data/admin/aliases.json', 'data/admin/conversion.json')
@@ -294,7 +296,8 @@ class Pipeline:
         directory.mkdir(parents=True, exist_ok=True)
         size, written = self.config['sample_size'], []
         for path in self.batches():
-            if not path.name.startswith('crawl_') or not self.output(path).exists():
+            if (not (path.name.startswith('crawl_') or CRAWLER_BATCH.match(path.name))
+                    or not self.output(path).exists()):
                 continue
             if any(directory.glob(f'{path.stem}_sample_*.csv')):
                 continue
@@ -306,7 +309,10 @@ class Pipeline:
     # ---- helpers ---------------------------------------------------------------------
 
     def batches(self) -> list[Path]:
-        return sorted({path for pattern in BATCH_PATTERNS for path in (self.data / 'batches').glob(pattern)})
+        # An unfinished crawl (*.part.json) is not a batch.
+        return sorted({path for pattern in BATCH_PATTERNS for path in (self.data / 'batches').glob(pattern)
+                       if not path.name.endswith('.part.json')
+                       and (not path.name[0].isdigit() or CRAWLER_BATCH.match(path.name))})
 
     def output(self, batch: Path) -> Path:
         return self.data / 'output' / f'{batch.stem}.structured.json'

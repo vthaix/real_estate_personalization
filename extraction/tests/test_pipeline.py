@@ -14,6 +14,7 @@ from urllib.error import HTTPError
 import real_estate_personalization.extraction.main as cli
 from real_estate_personalization.extraction.agents.raw_rule_proposer import RawRuleProposer
 from real_estate_personalization.extraction.agents.copilot_rule_proposer import CopilotRuleProposer
+from real_estate_personalization.extraction.pipeline.annotate import annotate
 from real_estate_personalization.extraction.pipeline.learn import learn_queue, promote_queue
 from real_estate_personalization.extraction.pipeline.learn_raw import learn_raw_file
 from real_estate_personalization.extraction.pipeline.run import extract_file
@@ -403,6 +404,8 @@ class PipelineTests(unittest.TestCase):
     def test_cli_learn_reads_raw_input(self):
         summary = {'records': 1, 'reviewed_records': 1, 'learned_rules': 0,
                    'rejected_proposals': 0, 'llm_error': None,
+                   'no_missing_records': 0, 'module_only_records': 0, 'labelled_records': 1,
+                   'bootstrap_records': 0, 'disabled_rules': 0,
                    'log': 'learning.jsonl', 'rule_modules': 'rules/modules',
                    'output': 'output.jsonl', 'output_records': 1,
                    'recovered_output_records': 0}
@@ -488,6 +491,108 @@ class PipelineTests(unittest.TestCase):
         self.assertNotEqual(first['log'], second['log'])
         self.assertTrue(Path(first['log']).exists())
         self.assertTrue(Path(second['log']).exists())
+
+    def test_raw_learning_llm_limit_extracts_the_rest_with_modules_only(self):
+        class Proposer:
+            model = 'fake'
+            def __init__(self):
+                self.seen = []
+            def propose(self, record, modules, fields, structured, evidence):
+                self.seen.append(record['id'])
+                return {'labels': {'frontage_width': '4'},
+                        'rules': [{'field': 'frontage_width', 'keyword': 'mặt trước',
+                                   'value': '4', 'normalizer': 'float'}]}
+        source = self.write_input([{'id': 'a', 'text': 'mặt trước 4m'},
+                                   {'id': 'b', 'text': 'mặt trước 5m'},
+                                   {'id': 'c', 'text': 'mặt trước 6m'}])
+        proposer = Proposer()
+        summary = learn_raw_file(source, self.root, proposer=proposer, llm_limit=1)
+        self.assertEqual(proposer.seen, ['a'])
+        self.assertEqual(summary['module_only_records'], 2)
+        rows = [json.loads(line) for line in Path(summary['output']).read_text().splitlines()]
+        self.assertEqual([row['structured']['frontage_width'] for row in rows], [4.0, 5.0, 6.0])
+        # The tag covers exactly the regex match; the learned rule stops at the number.
+        self.assertEqual(rows[1]['annotated_text'], '[[frontage_width = 5] mặt trước 5]m')
+        log = [json.loads(line) for line in Path(summary['log']).read_text().splitlines()]
+        self.assertEqual([row['mode'] for row in log], ['llm', 'module', 'module'])
+        self.assertEqual(log[0]['labels']['frontage_width'], 4.0)
+        again = learn_raw_file(source, self.root, proposer=proposer)
+        self.assertEqual(again['reviewed_records'], 0)
+        self.assertEqual(proposer.seen, ['a'])
+
+    def test_annotate_tags_values_inside_raw_text(self):
+        text = 'Nhà mặt tiền đường 12m, ngang 5m'
+        evidence = [{'field': 'road_width', 'value': 12.0, 'start': 4, 'end': 22},
+                    {'field': 'frontage_width', 'value': 5.0, 'start': 24, 'end': 32},
+                    {'field': 'province', 'value': 'X', 'start': 24, 'end': 32},
+                    {'field': 'bad', 'value': 1, 'start': 20, 'end': 26}]
+        self.assertEqual(annotate(text, evidence),
+                         'Nhà [[road_width = 12] mặt tiền đường 12m], '
+                         '[[frontage_width = 5; province = X] ngang 5m]')
+        self.assertEqual(annotate('a b c', [{'field': 'x', 'value': 1, 'start': 0, 'end': 5},
+                                            {'field': 'y', 'value': 2, 'start': 2, 'end': 3}]),
+                         '[[x = 1] a [[y = 2] b] c]')
+
+    def test_bootstrap_disables_wrong_rule_and_outputs_llm_values(self):
+        path = self.root / 'rules/modules/frontage_width.json'
+        module = json.loads(path.read_text())
+        module['rules'].append({'id': 'frontage_bad', 'field': 'frontage_width',
+                                'regex': r'chợ\s*(\d+)m', 'normalizer': 'float', 'enabled': True})
+        path.write_text(json.dumps(module, ensure_ascii=False))
+        class Proposer:
+            model = 'fake'
+            def __init__(self):
+                self.seen = []
+            def propose(self, record, modules, fields, structured, evidence):
+                self.seen.append((record['id'], dict(structured)))
+                if record['id'] == 'a':
+                    return {'labels': {'frontage_width': None, 'bedroom': '3'}, 'rules': []}
+                return {'labels': {}, 'rules': []}
+        source = self.write_input([{'id': 'a', 'text': 'Nhà cách chợ 12m, x3 giường'},
+                                   {'id': 'b', 'text': 'Nhà cách chợ 15m'}])
+        proposer = Proposer()
+        summary = learn_raw_file(source, self.root, proposer=proposer, bootstrap=1)
+        self.assertEqual(summary['bootstrap_records'], 1)
+        self.assertEqual(summary['disabled_rules'], 1)
+        bad = next(rule for rule in json.loads(path.read_text())['rules'] if rule['id'] == 'frontage_bad')
+        self.assertFalse(bad['enabled'])
+        self.assertIn('LLM label None', bad['disabled_reason'])
+        # Bootstrap: the LLM saw no module output. Afterwards: module output, minus the disabled rule.
+        self.assertEqual(proposer.seen[0], ('a', {}))
+        self.assertNotIn('frontage_width', proposer.seen[1][1])
+        rows = [json.loads(line) for line in Path(summary['output']).read_text().splitlines()]
+        self.assertEqual(rows[0]['structured'].get('bedroom'), 3)
+        self.assertNotIn('frontage_width', rows[0]['structured'])
+        self.assertEqual(rows[0]['llm_fields'], ['bedroom'])
+        self.assertIn('[[bedroom = 3] 3]', rows[0]['annotated_text'])
+        # Rebuilding output from the log keeps the LLM values of bootstrap records.
+        Path(summary['output']).unlink()
+        rebuilt = learn_raw_file(source, self.root, proposer=proposer, sync_output_only=True)
+        again = [json.loads(line) for line in Path(rebuilt['output']).read_text().splitlines()]
+        self.assertEqual(again[0]['structured'].get('bedroom'), 3)
+
+    def test_raw_learning_rejects_rule_that_breaks_a_labelled_record(self):
+        answers = {
+            # The LLM says record a states no frontage width.
+            'a': {'labels': {'frontage_width': None}, 'rules': []},
+            # A rule learned from b would read "cách 4m" in a as a frontage width.
+            'b': {'labels': {'frontage_width': '6'},
+                  'rules': [{'field': 'frontage_width', 'keyword': 'cách',
+                             'value': '6', 'normalizer': 'float'}]},
+        }
+        class Proposer:
+            model = 'fake'
+            def propose(self, record, modules, fields, structured, evidence):
+                return answers[record['id']]
+        source = self.write_input([{'id': 'a', 'text': 'Nhà cách 4m tới chợ'},
+                                   {'id': 'b', 'text': 'Nhà cách 6m'}])
+        # Two runs: the label of a must survive a resume through the log.
+        learn_raw_file(source, self.root, proposer=Proposer(), max_records=1)
+        summary = learn_raw_file(source, self.root, proposer=Proposer())
+        self.assertEqual(summary['learned_rules'], 0)
+        self.assertEqual(summary['labelled_records'], 2)
+        log = [json.loads(line) for line in Path(summary['log']).read_text().splitlines()]
+        self.assertIn('regression on 1 labelled record(s) (a)', log[1]['rejected'][0])
 
     def test_five_raw_records_inherit_rules_in_order(self):
         source = self.write_input([

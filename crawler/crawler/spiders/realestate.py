@@ -1,5 +1,5 @@
 import scrapy
-from real_estate_personalization.crawler.crawler.items import RealestateItem
+from crawler.items import RealestateItem
 
 
 class RealestateSpider(scrapy.Spider):

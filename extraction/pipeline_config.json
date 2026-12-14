@@ -1,6 +1,6 @@
 {
   "crawl": {
-    "command": ["/Users/vthai/venvs/venv/bin/scrapy", "crawl", "realestate"],
+    "command": ["/Users/vthai/venvs/venv/bin/scrapy", "crawl", "realestate", "-a", "store=mongo"],
     "directory": "../crawler",
     "timeout_minutes": 360
   },

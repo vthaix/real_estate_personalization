@@ -53,7 +53,13 @@ def main(argv: list[str] | None = None) -> None:
     learn.add_argument('--provider', choices=['openai', 'copilot'], default='openai',
                        help='LLM provider for raw rule learning')
     learn.add_argument('--model', help='Model ID; defaults to gpt-6-sol for OpenAI or Copilot CLI selection')
-    learn.add_argument('--max-records', type=int, help='Process at most this many new raw records')
+    learn.add_argument('--llm-limit', type=int,
+                       help='Send at most N records to the LLM (counted over all runs of this input); '
+                            'the rest use the modules alone. Default: no limit')
+    learn.add_argument('--bootstrap', type=int, default=0,
+                       help='The first N LLM records are extracted entirely by the LLM; rules that '
+                            'disagree with it are disabled. Default: 0')
+    learn.add_argument('--max-records', type=int, help='Send at most this many new records to the LLM in this run')
     learn.add_argument('--log', help='Progress JSONL path for resuming the same input')
     learn.add_argument('--output', help='Incremental structured JSONL output path')
     learn.add_argument('--sync-output-only', action='store_true',
@@ -128,14 +134,22 @@ def main(argv: list[str] | None = None) -> None:
         print(f"Candidates: {summary['candidates']}")
         return
     if args.command == 'learn':
-        if ((args.max_records is not None and args.max_records < 1) or args.llm_timeout <= 0):
-            parser.error('max-records must be >= 1 and llm-timeout > 0')
+        if ((args.max_records is not None and args.max_records < 1) or args.llm_timeout <= 0
+                or (args.llm_limit is not None and args.llm_limit < 0) or args.bootstrap < 0):
+            parser.error('max-records must be >= 1, llm-limit and bootstrap >= 0, llm-timeout > 0')
         summary = learn_raw_file(args.input, ROOT, provider=args.provider, model=args.model,
-                                 max_records=args.max_records, llm_timeout=args.llm_timeout,
+                                 max_records=args.max_records, llm_limit=args.llm_limit,
+                                 bootstrap=args.bootstrap,
+                                 llm_timeout=args.llm_timeout,
                                  log_path=args.log, output_path=args.output,
                                  sync_output_only=args.sync_output_only)
-        print(f"Raw records: {summary['records']}; reviewed this run: {summary['reviewed_records']}; "
+        print(f"Raw records: {summary['records']}; sent to LLM this run: {summary['reviewed_records']}; "
               f"learned rules: {summary['learned_rules']}; rejected proposals: {summary['rejected_proposals']}")
+        print(f"Bootstrap records: {summary['bootstrap_records']}; "
+              f"rules disabled: {summary['disabled_rules']}")
+        print(f"Nothing missing (no LLM): {summary['no_missing_records']}; "
+              f"modules only (--llm-limit reached): {summary['module_only_records']}; "
+              f"labelled records for regression: {summary['labelled_records']}")
         print(f"Rule modules: {summary['rule_modules']}")
         print(f"Progress log: {summary['log']}")
         print(f"Structured output: {summary['output']} ({summary['output_records']} records; "

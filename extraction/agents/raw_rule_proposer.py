@@ -8,12 +8,24 @@ import time
 from urllib.error import HTTPError
 from urllib import request
 
+from real_estate_personalization.extraction.pipeline.annotate import annotate
+
+
+def missing_fields(fields: dict, structured: dict) -> list[str]:
+    return [field for field in fields if field not in structured]
+
 
 def build_prompt(record: dict, modules: list[dict], fields: dict,
                  structured: dict, evidence: list[dict]) -> str:
     return (
         'Analyze one Vietnamese real-estate listing and the currently enabled JSON rule modules. '
-        'Return exactly one JSON object with key "rules", an array (empty if no useful new rule). '
+        'The current rules extracted currently_extracted; annotated_text is raw_text with each extracted value '
+        'tagged as [[field = value] matched text]. The fields in missing_fields were not found. '
+        'Return exactly one JSON object with keys "labels" and "rules". '
+        '"labels" has one key per field in missing_fields: the value exactly as written in raw_text, '
+        'or null when the listing does not state that field. '
+        '"rules" is an array (empty if no useful new rule) of rules for missing fields whose label is not null; '
+        'a rule value must equal that label. '
         'Each rule must have field, keyword, value, normalizer. '
         'A rule must capture a value literally present in raw_text and generalize its number using the module learning templates. '
         'Only propose information not already extracted by current rules. '
@@ -21,9 +33,11 @@ def build_prompt(record: dict, modules: list[dict], fields: dict,
         'For numeric values, use the exact number or money phrase from raw_text. '
         'Use only field names and normalizers compatible with fields_schema. '
         'A keyword must be a distinct literal substring near the value in raw_text. '
-        'Do not return confidence. Return {"rules": []} when unsure.\n'
+        'Do not return confidence. Return an empty "rules" array when unsure.\n'
         + json.dumps({'fields_schema': fields, 'modules': modules, 'raw_text': record['text'],
-                      'currently_extracted': structured, 'evidence': evidence}, ensure_ascii=False)
+                      'annotated_text': annotate(record['text'], evidence),
+                      'currently_extracted': structured, 'missing_fields': missing_fields(fields, structured),
+                      'evidence': evidence}, ensure_ascii=False)
     )
 
 
@@ -42,9 +56,15 @@ class RawRuleProposer:
         api_key = os.environ.get('OPENAI_API_KEY')
         if not api_key:
             raise RuntimeError('OPENAI_API_KEY is required for learn --input')
+        missing = missing_fields(fields, structured)
         output_schema = {
             'type': 'object',
-            'properties': {'rules': {
+            'properties': {'labels': {
+                'type': 'object',
+                'properties': {field: {'type': ['string', 'null']} for field in missing},
+                'required': missing,
+                'additionalProperties': False,
+            }, 'rules': {
                 'type': 'array',
                 'items': {'type': 'object',
                           'properties': {
@@ -55,7 +75,7 @@ class RawRuleProposer:
                                              'enum': ['integer', 'float', 'unit_sum', 'text']}},
                           'required': ['field', 'keyword', 'value', 'normalizer'],
                           'additionalProperties': False}}},
-            'required': ['rules'],
+            'required': ['labels', 'rules'],
             'additionalProperties': False,
         }
         body = json.dumps({

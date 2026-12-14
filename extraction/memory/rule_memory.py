@@ -137,6 +137,20 @@ class RuleMemory:
             if not isinstance(values, list) or any(not isinstance(item, str) or not item for item in values):
                 raise ValueError(f'Invalid rule context {key}')
 
+    def disable(self, field: str, rule_id: str, reason: str) -> None:
+        path = self.directory / f'{field}.json'
+        module = json.loads(path.read_text(encoding='utf-8'))
+        rule = next((item for item in module['rules'] if item['id'] == rule_id), None)
+        if rule is None:
+            raise ValueError(f'Rule {rule_id} not found in {path}')
+        rule['enabled'] = False
+        rule['disabled_reason'] = reason
+        rule['disabled_at'] = datetime.now(timezone.utc).isoformat()
+        module['version'] += 1
+        temporary = path.with_suffix('.json.tmp')
+        temporary.write_text(json.dumps(module, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+        temporary.replace(path)
+
     def add(self, rule: dict[str, Any], evidence_ids: list[str], source_ids: list[str]) -> dict[str, Any]:
         field = rule['field']
         path = self.directory / f'{field}.json'

@@ -1,39 +1,75 @@
 # Bóc tách tin bất động sản bằng luật JSON
 
-Luồng chạy:
+## Luồng 1: cào → bóc bằng luật
 
 ```text
-Luồng 1: JSON/JSONL thô → nạp rules/modules/*.json → bóc tách
-       → trừ các span đã có evidence → chia phần chữ còn lại
-       → structured.json + candidates.jsonl
+cào → data/batches/<ngày><tháng>_<lần>.json (hoặc MongoDB)
+    → nạp rules/modules/*.json → bóc tách → structured.json + candidates.jsonl
+```
 
-Luồng 2: raw JSON/JSONL → mỗi bản ghi gọi LLM một lần với modules JSON hiện tại
-       → kiểm tra đề xuất trên raw text → ghi luật hợp lệ ngay vào module JSON
-       → bóc tách ngay bản ghi đó bằng modules mới → ghi structured JSONL và learning log
-       → bản ghi kế tiếp đọc modules đã cập nhật
+```bash
+cd crawler
+scrapy crawl realestate                   # mặc định: lưu file vào extraction/data/batches/
+scrapy crawl realestate -a store=mongo    # lưu vào MongoDB (RealEasteDB.text2; đổi địa chỉ bằng biến môi trường MONGO_URI)
 
-Luồng 3: Có thể chạy lại luồng 1 để bóc tách toàn bộ dữ liệu bằng bộ luật mới nhất
+cd ../extraction
+python3 main.py step export               # chỉ khi cào vào Mongo: xuất tin mới thành batch
+python3 main.py extract --input data/batches/1412_1.json
+python3 main.py extract --input /duong/dan/raw.jsonl --output /duong/dan/structured.json
+```
+
+- **Tên file:** `1412_2.json` nghĩa là lần cào thứ 2 trong ngày 14/12. Trong lúc đang cào, hoặc khi bị dừng giữa chừng (Ctrl+C), file có tên `1412_2.part.json`. File `.part` vẫn là JSON hợp lệ nhưng pipeline bỏ qua; đổi tên nếu muốn dùng.
+- **Tin trùng:** tin có cùng `url` và `text` với một batch đã có thì không được ghi lại.
+
+## Luồng 2: học luật bằng LLM (`learn`)
+
+```text
+xử lý từng tin, tin sau dùng module đã cập nhật:
+  --bootstrap N tin đầu : LLM bóc mọi field → tắt luật cho giá trị khác LLM
+                          → học regex mới → output lấy giá trị LLM
+  các tin tiếp theo     : module bóc và gán nhãn [[field = value] …]
+                          → LLM bóc field còn thiếu → học regex mới
+  sau --llm-limit tin   : chỉ module, không gọi LLM
+  Regex mới chỉ được ghi vào module khi qua kiểm thử hồi quy.
+```
+
+```bash
+cd extraction
+export OPENAI_API_KEY='your-api-key'
+python3 main.py learn --input data/batches/1412_1.json --bootstrap 200 --llm-limit 5000
+python3 main.py learn --input data/batches/1412_1.json --max-records 100            # chạy từng đợt 100 tin
+python3 main.py learn --provider copilot --input data/batches/1412_1.json
+python3 main.py learn --input data/batches/1412_1.json --sync-output-only          # dựng lại output từ log, không gọi LLM
+```
+
+## Luồng 3: bóc lại bằng bộ luật mới nhất
+
+Output của luồng 2 phản ánh bộ luật tại thời điểm xử lý từng tin. Muốn toàn bộ batch được bóc thống nhất bằng bộ luật cuối cùng thì chạy lại luồng 1:
+
+```bash
+cd extraction
+python3 main.py extract --input data/batches/1412_1.json
+python3 -m unittest discover -s tests -v   # kiểm thử
 ```
 
 ## Pipeline
 
-Tám bước chạy độc lập, `python3 main.py step <bước> --run-id <id>`: `crawl`, `export`, `test`, `streets`, `extract`, `check`, `publish`, `sample`. Mỗi bước tương ứng một task Airflow. Xem [docs/pipeline.md](docs/pipeline.md).
+Tám bước chạy độc lập, `python3 main.py step <bước> --run-id <id>`: `crawl`, `export`, `test`, `streets`, `extract`, `check`, `publish`, `sample`. Mỗi bước tương ứng một task Airflow. Bước `crawl` cào vào Mongo (`-a store=mongo` trong `pipeline_config.json`). Pipeline nhận các batch `data_*.json`, `crawl_*.json` và `<ngày><tháng>_<lần>.json`. Xem [docs/pipeline.md](docs/pipeline.md).
 
-## Chạy
+## Chi tiết luồng 2
 
-```bash
-cd extraction
-python3 main.py extract --input data/batches/data_01.json
-python3 main.py extract --input /duong/dan/raw.jsonl --output /duong/dan/structured.json
-export OPENAI_API_KEY='your-api-key'
-python3 main.py learn --input data/batches/data_01.json --max-records 100
-python3 main.py learn --input data/batches/data_01.json
-python3 main.py learn --provider copilot --input data/batches/data_01.json --sync-output-only
-python3 main.py extract --input data/batches/data_01.json
-python3 -m unittest discover -s tests -v
-```
+`learn` là luồng học luật chính (OpenAI `gpt-6-sol` mặc định, cần `OPENAI_API_KEY`; đổi bằng `--model`, hoặc `--provider copilot`). Không dùng candidate và `conf`.
 
-`learn` là luồng học luật chính. Mặc định nó gọi OpenAI Responses API với model `gpt-6-sol` và yêu cầu `OPENAI_API_KEY` trong môi trường; có thể đổi model bằng `--model`. Với mỗi bản ghi raw chưa xử lý, LLM nhận nội dung gốc, schema field, toàn bộ module JSON hiện tại, kết quả bóc tách và evidence. Nó trả về một danh sách đề xuất (có thể rỗng). Code kiểm tra field, normalizer, keyword và value có thật trong raw text, regex được dựng bằng `learning` template của module, regex chạy lại được và không đè lên evidence hiện tại. Đề xuất hợp lệ được ghi ngay vào `rules/modules/<field>.json`, rồi module được nạp lại trước bản ghi kế tiếp. Một lượt chạy 100 bản ghi mới tạo 100 lời gọi API nếu không có lỗi; số luật thêm có thể từ 0 đến nhiều hơn 100. Luồng này không đọc candidate, không tính `conf` và không chờ đủ nhiều nguồn để ghi luật. Luật học trực tiếp không có thuộc tính `confidence`; schema cho phép bỏ thuộc tính này.
+| Tham số | Ý nghĩa | Mặc định |
+|---|---|---|
+| `--bootstrap N` | N tin đầu gửi LLM được LLM bóc toàn bộ (không xem kết quả module). Luật nào cho giá trị khác nhãn LLM sẽ bị tắt (`enabled: false`, có `disabled_reason`). Output của các tin này lấy giá trị LLM (`llm_fields`, evidence `rule_id: llm`). | 0 |
+| `--llm-limit N` | Số tin tối đa gửi LLM, tính cả bootstrap, cộng dồn qua các lượt chạy. Sau đó chỉ bóc bằng module. Tin không thiếu field nào thì không gọi LLM và không bị tính. | không giới hạn |
+| `--max-records N` | Số tin gửi LLM trong một lượt; lượt sau chạy tiếp từ chỗ dừng. | không giới hạn |
+
+- **Gán nhãn:** output và prompt có `annotated_text`, ví dụ `Nhà [[road_width = 12] mặt tiền đường 12m], [[frontage_width = 5] ngang 5m]`.
+- **LLM trả về:** `labels` (giá trị đúng như trong tin, hoặc `null` nếu tin không nêu) và đề xuất `keyword`/`value`. Code dựng regex theo `learning` template và kiểm tra regex khớp đúng giá trị trong tin.
+- **Kiểm thử hồi quy:** nhãn của mọi tin đã qua LLM được lưu trong learning log. Regex mới chỉ được ghi vào module nếu, trên mọi tin đã gán nhãn, nó không làm giá trị đúng thành sai hoặc mất, và không gán giá trị sai cho field đang trống.
+- **Chạy lại:** tin đã xử lý không bị xử lý lại; nhãn được đọc lại từ log.
 
 Có thể chọn GitHub Copilot CLI thay cho OpenAI API. Sau khi đăng nhập bằng `copilot` và `/login`, chạy:
 

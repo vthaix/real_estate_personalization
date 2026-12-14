@@ -7,15 +7,24 @@
 #     https://docs.scrapy.org/en/latest/topics/downloader-middleware.html
 #     https://docs.scrapy.org/en/latest/topics/spider-middleware.html
 
+import os
+from pathlib import Path
+
 BOT_NAME = "crawler"
 
 SPIDER_MODULES = ["crawler.spiders"]
 NEWSPIDER_MODULE = "crawler.spiders"
 
 ADDONS = {}
+# Storage: `-a store=mongo` → MongoDB; default → a batch file in BATCHES_DIR. See pipelines.py.
 ITEM_PIPELINES = {
     "crawler.pipelines.MongoPipeline": 300,
+    "crawler.pipelines.BatchFilePipeline": 310,
 }
+BATCHES_DIR = str(Path(__file__).resolve().parents[2] / "extraction" / "data" / "batches")
+MONGO_URI = os.environ.get("MONGO_URI", "mongodb://127.0.0.1:27017")
+MONGO_DATABASE = "RealEasteDB"
+MONGO_COLLECTION = "text2"
 
 # Crawl responsibly by identifying yourself (and your website) on the user-agent
 #USER_AGENT = "crawler (+http://www.yourdomain.com)"

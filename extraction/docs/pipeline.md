@@ -50,7 +50,7 @@ Các chốt an toàn khi bước chạy rời nhau:
 - Một khóa chặn hai bước chạy cùng lúc; khóa của tiến trình đã chết tự gỡ. Đặt `max_active_runs=1`.
 - `publish` bị ngắt giữa chừng thì chạy lại được. Trong lúc nó chạy, các file được thay lần lượt chứ không cùng một thời điểm.
 
-Khi chạy Airflow trong container: thư mục dự án phải mount **ghi được**, có `mongoexport`, và `pipeline_config.json` trỏ đúng Scrapy và MongoDB. Địa chỉ MongoDB của phần cào nằm cứng trong `crawler/crawler/pipelines.py` (`127.0.0.1`), cần sửa cùng lúc.
+Khi chạy Airflow trong container: thư mục dự án phải mount **ghi được**, có `mongoexport`, và `pipeline_config.json` trỏ đúng Scrapy và MongoDB. Phần cào đọc địa chỉ MongoDB từ biến môi trường `MONGO_URI` (mặc định `mongodb://127.0.0.1:27017`, xem `crawler/crawler/settings.py`), cần đặt cùng lúc.
 
 ## Nhãn
 
