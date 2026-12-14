@@ -1,0 +1,50 @@
+{
+  "field": "price",
+  "version": 1,
+  "rules": [
+    {
+      "id": "price_amount",
+      "field": "price",
+      "description": "Matches price amounts with units like tỷ, ty, triệu, tr",
+      "regex": "(\\d+(?:[.,]\\d+)?\\s*(?:tỷ|ty|triệu|tr)(?:\\s*\\d+(?:[.,]\\d+)?\\s*(?:triệu|tr))?)\\b",
+      "normalizer": "unit_sum",
+      "confidence": 0.95,
+      "enabled": true,
+      "version": 1
+    }
+  ],
+  "normalizers": {
+    "unit_sum": {
+      "component_regex": "(?P<amount>\\d+(?:[.,]\\d+)?)\\s*(?P<unit>tỷ|ty|triệu|tr)",
+      "value_regex": "\\d+(?:[.,]\\d+)?\\s*(?:tỷ|ty|triệu|tr)(?:\\s*\\d+(?:[.,]\\d+)?\\s*(?:triệu|tr))?",
+      "unit_multipliers": {
+        "tỷ": 1000000000,
+        "ty": 1000000000,
+        "triệu": 1000000,
+        "tr": 1000000
+      }
+    }
+  },
+  "policy": {
+    "priority": 90,
+    "ignore_case": true,
+    "selection": "first",
+    "on_overlap": "skip",
+    "context": {
+      "before_chars": 50,
+      "delimiters": [
+        ",",
+        ";",
+        ". "
+      ],
+      "require_any": [],
+      "exclude_any": [
+        "cọc",
+        "đặt cọc",
+        "phí",
+        "thanh toán",
+        "hoa hồng"
+      ]
+    }
+  }
+}

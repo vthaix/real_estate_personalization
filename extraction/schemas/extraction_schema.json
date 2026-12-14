@@ -1,0 +1,227 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:nckh:real-estate:extraction:v1",
+  "title": "Real estate extraction output",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "records"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/record"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "record": {
+      "type": "object",
+      "required": [
+        "id",
+        "source",
+        "raw_text",
+        "structured",
+        "evidence",
+        "candidate_ids",
+        "status",
+        "validation"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "source": {
+          "type": "object",
+          "properties": {
+            "file": {
+              "type": "string"
+            },
+            "record_index": {
+              "type": "integer"
+            },
+            "url": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "file",
+            "record_index",
+            "url"
+          ]
+        },
+        "raw_text": {
+          "type": "string"
+        },
+        "structured": {
+          "type": "object",
+          "properties": {
+            "price": {
+              "type": "integer",
+              "description": "Unit: VND"
+            },
+            "deposit": {
+              "type": "integer",
+              "description": "Unit: VND"
+            },
+            "area": {
+              "type": "number",
+              "description": "Unit: m2"
+            },
+            "bedroom": {
+              "type": "integer"
+            },
+            "bathroom": {
+              "type": "integer"
+            },
+            "floor_count": {
+              "type": "integer"
+            },
+            "frontage_width": {
+              "type": "number",
+              "description": "Unit: m"
+            },
+            "direction": {
+              "type": "string"
+            },
+            "legal_status": {
+              "type": "string"
+            },
+            "province": {
+              "type": "string",
+              "description": "Three-level system before 01/07/2025, name without unit type"
+            },
+            "district": {
+              "type": "string"
+            },
+            "ward": {
+              "type": "string"
+            },
+            "province_code": {
+              "type": "string",
+              "description": "NSO code"
+            },
+            "district_code": {
+              "type": "string",
+              "description": "NSO code in the final three-level system; a merged district has the code of its successor"
+            },
+            "ward_code": {
+              "type": "string",
+              "description": "NSO code of the ward as named in the listing"
+            },
+            "new_province": {
+              "type": "string",
+              "description": "Two-level system since 01/07/2025"
+            },
+            "new_province_code": {
+              "type": "string",
+              "description": "NSO code"
+            },
+            "new_ward": {
+              "type": "string",
+              "description": "Two-level system; absent when the old ward was divided and the listing does not say which part"
+            },
+            "new_ward_code": {
+              "type": "string",
+              "description": "NSO code"
+            },
+            "new_address_method": {
+              "type": "string",
+              "description": "site, converted, converted_history, text, ambiguous or province_only"
+            },
+            "new_ward_candidates": {
+              "type": "string",
+              "description": "Possible new wards of a divided old ward, separated by \" | \""
+            },
+            "full_address_old": {
+              "type": "string",
+              "description": "Readable three-level address"
+            },
+            "full_address_new": {
+              "type": "string",
+              "description": "Readable two-level address"
+            },
+            "street": {
+              "type": "string"
+            },
+            "house_number": {
+              "type": "string"
+            },
+            "alley": {
+              "type": "string",
+              "description": "Numbered alley of the property with its kind: \"Hẻm 183\", \"Ngõ 36\""
+            },
+            "house_type": {
+              "type": "string"
+            },
+            "property_position": {
+              "type": "string"
+            },
+            "road_width": {
+              "type": "number",
+              "description": "Unit: m"
+            }
+          },
+          "additionalProperties": false
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "field",
+              "value",
+              "rule_id",
+              "text",
+              "start",
+              "end"
+            ]
+          }
+        },
+        "candidate_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "status": {
+          "enum": [
+            "extracted",
+            "partial",
+            "unresolved"
+          ]
+        },
+        "validation": {
+          "type": "object",
+          "required": [
+            "errors"
+          ],
+          "properties": {
+            "errors": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            },
+            "warnings": {
+              "type": "array",
+              "description": "ADDRESS_CONFLICT, ADDRESS_FROM_TITLE, ADDRESS_UNMATCHED, ADDRESS_AMBIGUOUS or NEW_ADDRESS_CONFLICT",
+              "items": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

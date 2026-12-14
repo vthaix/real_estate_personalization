@@ -1,0 +1,184 @@
+{
+  "field": "road_width",
+  "version": 15,
+  "rules": [
+    {
+      "id": "road_named_width_m",
+      "field": "road_width",
+      "regex": "\\b(?:đường|hẻm|ngõ|lối\\s*đi|mặt\\s*đường)\\s+(?:[^\\W\\d_]+\\s+){0,4}rộng\\s*[:：]?\\s*(\\d+(?:[.,]\\d+)?)\\s*m\\b",
+      "normalizer": "float",
+      "enabled": true,
+      "version": 1,
+      "policy": {
+        "priority": 76,
+        "ignore_case": true,
+        "selection": "first",
+        "on_overlap": "skip",
+        "context": {
+          "before_chars": 0,
+          "delimiters": [],
+          "require_any": [],
+          "exclude_any": []
+        }
+      }
+    },
+    {
+      "id": "road_width_explicit_m",
+      "field": "road_width",
+      "regex": "\\b(?:đường|hẻm|ngõ|lộ\\s*giới)\\s*(?:rộng\\s*)?[:：]?\\s*(\\d{1,2}(?:[.,]\\d+)?)\\s*m\\b",
+      "normalizer": "float",
+      "enabled": true,
+      "version": 1,
+      "policy": {
+        "priority": 75,
+        "ignore_case": true,
+        "selection": "first",
+        "on_overlap": "skip",
+        "context": {
+          "before_chars": 0,
+          "delimiters": [],
+          "require_any": [],
+          "exclude_any": []
+        }
+      }
+    },
+    {
+      "id": "road_m",
+      "field": "road_width",
+      "regex": "\\bđường\\s*(?:rộng\\s*)?[:\\-]?\\s*(\\d{1,2}(?:[.,]\\d+)?)(?!\\d)\\s*m\\b",
+      "normalizer": "float",
+      "confidence": 0.95,
+      "enabled": true,
+      "version": 1
+    },
+    {
+      "id": "road_width_52a9cea019",
+      "field": "road_width",
+      "regex": "đường\\s*nhựa\\s*rộng\\s*[:\\-]?\\s*(\\d+(?:[.,]\\d+)?)",
+      "normalizer": "float",
+      "enabled": true,
+      "version": 1,
+      "evidence_ids": [],
+      "source_ids": [
+        "6aa8eddd0324a1386ac65176"
+      ],
+      "created_at": "2026-10-20T15:40:32.368627+00:00"
+    },
+    {
+      "id": "road_width_e647401485",
+      "field": "road_width",
+      "regex": "Đường\\s*trước\\s*nhà\\s*rộng\\s*[:\\-]?\\s*(\\d+(?:[.,]\\d+)?)",
+      "normalizer": "float",
+      "enabled": true,
+      "version": 1,
+      "evidence_ids": [],
+      "source_ids": [
+        "6aa8ede20324a1386ac6517a"
+      ],
+      "created_at": "2026-10-20T15:41:50.013035+00:00"
+    },
+    {
+      "id": "road_width_b56bbf06de",
+      "field": "road_width",
+      "regex": "rộng\\s*[:\\-]?\\s*(\\d+(?:[.,]\\d+)?)",
+      "normalizer": "float",
+      "enabled": false,
+      "version": 1,
+      "evidence_ids": [],
+      "source_ids": [
+        "6aa8edec0324a1386ac65182"
+      ],
+      "created_at": "2026-10-20T15:44:24.621034+00:00"
+    },
+    {
+      "id": "road_width_7c5defcb78",
+      "field": "road_width",
+      "regex": "mặt\\s*tiền\\s*đường\\s*đá\\s*xanh\\s*[:\\-]?\\s*(\\d+(?:[.,]\\d+)?)",
+      "normalizer": "float",
+      "enabled": true,
+      "version": 1,
+      "evidence_ids": [],
+      "source_ids": [
+        "6aa8ee0b0324a1386ac6519b"
+      ],
+      "created_at": "2026-10-20T15:51:54.857908+00:00"
+    },
+    {
+      "id": "road_width_49bf1af761",
+      "field": "road_width",
+      "regex": "mặt\\s*đường\\s*bê\\s*tông\\s*gần\\s*[:\\-]?\\s*(\\d+(?:[.,]\\d+)?)",
+      "normalizer": "float",
+      "enabled": true,
+      "version": 1,
+      "evidence_ids": [],
+      "source_ids": [
+        "6aa8ee120324a1386ac651a0"
+      ],
+      "created_at": "2026-10-20T15:53:22.512697+00:00"
+    },
+    {
+      "id": "road_width_96404832fd",
+      "field": "road_width",
+      "regex": "đường\\s*vào\\s*[:\\-]?\\s*(\\d+(?:[.,]\\d+)?)",
+      "normalizer": "float",
+      "enabled": true,
+      "version": 1,
+      "evidence_ids": [],
+      "source_ids": [
+        "6aa8ee650324a1386ac651e4"
+      ],
+      "created_at": "2026-10-20T16:15:04.242909+00:00"
+    },
+    {
+      "id": "road_width_0a63fc4289",
+      "field": "road_width",
+      "regex": "Mặt\\s*tiền\\s*đường\\s*dự\\s*phóng\\s*[:\\-]?\\s*(\\d+(?:[.,]\\d+)?)",
+      "normalizer": "float",
+      "enabled": true,
+      "version": 1,
+      "evidence_ids": [],
+      "source_ids": [
+        "6aa8ee770324a1386ac651f4"
+      ],
+      "created_at": "2026-10-20T16:20:20.087791+00:00"
+    },
+    {
+      "id": "road_width_0c36e4968e",
+      "field": "road_width",
+      "regex": "\\bhẻm\\s*[:：]?\\s*(\\d{1,2}(?:[.,]\\d+)?)\\s*m\\b",
+      "normalizer": "float",
+      "enabled": true,
+      "version": 1,
+      "evidence_ids": [],
+      "source_ids": [
+        "6aa8ee8f0324a1386ac65209"
+      ],
+      "created_at": "2026-10-20T16:27:07.253087+00:00"
+    },
+    {
+      "id": "road_width_0f95631bf0",
+      "field": "road_width",
+      "regex": "đường\\s*Qh\\s*[:\\-]?\\s*(\\d+(?:[.,]\\d+)?)",
+      "normalizer": "float",
+      "enabled": true,
+      "version": 1,
+      "evidence_ids": [],
+      "source_ids": [
+        "6aa8eedc0324a1386ac65250"
+      ],
+      "created_at": "2026-10-20T16:49:47.028072+00:00"
+    }
+  ],
+  "policy": {
+    "priority": 50,
+    "ignore_case": true,
+    "selection": "first",
+    "on_overlap": "skip",
+    "context": {
+      "before_chars": 0,
+      "delimiters": [],
+      "require_any": [],
+      "exclude_any": []
+    }
+  }
+}

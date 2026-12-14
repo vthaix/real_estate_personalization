@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:nckh:real-estate:candidate:v1",
+  "title": "One line of candidates.jsonl",
+  "type": "object",
+  "required": ["candidate_id", "source_id", "text", "status", "conf"],
+  "properties": {
+    "candidate_id": {"type": "string"},
+    "source_id": {"type": "string"},
+    "text": {"type": "string"},
+    "status": {
+      "enum": ["pending", "rejected", "needs_review", "covered", "promoted", "needs_source"]
+    },
+    "conf": {"type": "number", "minimum": 0, "maximum": 0.95},
+    "score_evidence": {
+      "type": "object",
+      "required": ["group_id", "independent_sources", "distinct_values", "sites", "policy_version"],
+      "properties": {
+        "group_id": {"type": "string"},
+        "independent_sources": {"type": "integer", "minimum": 1},
+        "distinct_values": {"type": "integer", "minimum": 1},
+        "sites": {"type": "integer", "minimum": 0},
+        "policy_version": {"type": "string"}
+      },
+      "additionalProperties": false
+    },
+    "proposal": {
+      "type": "object",
+      "required": ["decision", "field", "keyword", "value", "normalizer"],
+      "properties": {
+        "decision": {"const": "ACCEPT"},
+        "field": {"type": "string"},
+        "keyword": {"type": "string"},
+        "value": {"type": "string"},
+        "normalizer": {"enum": ["integer", "float", "unit_sum", "text"]}
+      },
+      "not": {"required": ["confidence"]}
+    },
+    "llm_decision": {"type": "object", "not": {"required": ["confidence"]}},
+    "reason": {"type": "string"},
+    "rule_id": {"type": "string"}
+  },
+  "additionalProperties": true
+}

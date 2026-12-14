@@ -1,0 +1,489 @@
+{
+  "field": "legal_status",
+  "version": 36,
+  "rules": [
+    {
+      "id": "legal_shr",
+      "field": "legal_status",
+      "regex": "(?<!\\w)(SHR)\\b",
+      "normalizer": "text",
+      "enabled": true,
+      "version": 1,
+      "policy": {
+        "priority": 70,
+        "ignore_case": true,
+        "selection": "first",
+        "on_overlap": "skip",
+        "context": {
+          "before_chars": 0,
+          "delimiters": [],
+          "require_any": [],
+          "exclude_any": []
+        }
+      }
+    },
+    {
+      "id": "pink_book",
+      "field": "legal_status",
+      "regex": "(sổ\\s*hồng(?:\\s*riêng)?)\\b",
+      "normalizer": "text",
+      "confidence": 0.95,
+      "enabled": true,
+      "version": 1
+    },
+    {
+      "id": "legal_status_5893ab1fb8",
+      "field": "legal_status",
+      "regex": "Pháp\\s*lý\\s*rõ\\s*ràng\\s*với\\s*[:\\-]?\\s*(sổ\\ đỏ\\ bìa\\ riêng)",
+      "normalizer": "text",
+      "enabled": true,
+      "version": 1,
+      "evidence_ids": [],
+      "source_ids": [
+        "6aa8edcd0324a1386ac6516a"
+      ],
+      "created_at": "2026-10-20T15:36:26.289941+00:00"
+    },
+    {
+      "id": "legal_status_61518ee689",
+      "field": "legal_status",
+      "regex": "Đất\\s*[:\\-]?\\s*(phủ\\ hồng)",
+      "normalizer": "text",
+      "enabled": true,
+      "version": 1,
+      "evidence_ids": [],
+      "source_ids": [
+        "6aa8edd70324a1386ac65172"
+      ],
+      "created_at": "2026-10-20T15:39:00.315688+00:00"
+    },
+    {
+      "id": "legal_status_d958ca389e",
+      "field": "legal_status",
+      "regex": "cung\\s*cấp\\s*[:\\-]?\\s*(sổ\\ đỏ\\ riêng)",
+      "normalizer": "text",
+      "enabled": true,
+      "version": 1,
+      "evidence_ids": [],
+      "source_ids": [
+        "6aa8edea0324a1386ac65180"
+      ],
+      "created_at": "2026-10-20T15:43:49.194386+00:00"
+    },
+    {
+      "id": "legal_status_005f73c9c2",
+      "field": "legal_status",
+      "regex": "Sổ\\s*riêng\\s*[:\\-]?\\s*(hoàn\\ công)",
+      "normalizer": "text",
+      "enabled": true,
+      "version": 1,
+      "evidence_ids": [],
+      "source_ids": [
+        "6aa8edeb0324a1386ac65181"
+      ],
+      "created_at": "2026-10-20T15:44:07.032849+00:00"
+    },
+    {
+      "id": "legal_status_e8ca9e007a",
+      "field": "legal_status",
+      "regex": "với\\s*[:\\-]?\\s*(sổ\\ đỏ)",
+      "normalizer": "text",
+      "enabled": true,
+      "version": 1,
+      "evidence_ids": [],
+      "source_ids": [
+        "6aa8edf20324a1386ac65186"
+      ],
+      "created_at": "2026-10-20T15:45:38.143756+00:00"
+    },
+    {
+      "id": "legal_status_4293140b8e",
+      "field": "legal_status",
+      "regex": "Pháp\\s*lý\\s*[:\\-]?\\s*(đầy\\ đủ)",
+      "normalizer": "text",
+      "enabled": true,
+      "version": 1,
+      "evidence_ids": [],
+      "source_ids": [
+        "6aa8edf70324a1386ac6518a"
+      ],
+      "created_at": "2026-10-20T15:46:49.064291+00:00"
+    },
+    {
+      "id": "legal_status_dbe2e0beb7",
+      "field": "legal_status",
+      "regex": "sổ\\s*[:\\-]?\\s*(riêng)",
+      "normalizer": "text",
+      "enabled": true,
+      "version": 1,
+      "evidence_ids": [],
+      "source_ids": [
+        "6aa8edf80324a1386ac6518b"
+      ],
+      "created_at": "2026-10-20T15:47:12.166875+00:00"
+    },
+    {
+      "id": "legal_status_f92255b475",
+      "field": "legal_status",
+      "regex": "Pháp\\s*lý\\s*[:\\-]?\\s*(Sổ\\ đỏ)",
+      "normalizer": "text",
+      "enabled": true,
+      "version": 1,
+      "evidence_ids": [],
+      "source_ids": [
+        "6aa8edfb0324a1386ac6518d"
+      ],
+      "created_at": "2026-10-20T15:47:51.411022+00:00"
+    },
+    {
+      "id": "legal_status_6ccb9fe3eb",
+      "field": "legal_status",
+      "regex": "đã\\s*có\\s*[:\\-]?\\s*(Giấy\\ Phép\\ Xây\\ Dựng)",
+      "normalizer": "text",
+      "enabled": true,
+      "version": 1,
+      "evidence_ids": [],
+      "source_ids": [
+        "6aa8ee010324a1386ac65192"
+      ],
+      "created_at": "2026-10-20T15:49:21.016919+00:00"
+    },
+    {
+      "id": "legal_status_072feb35b5",
+      "field": "legal_status",
+      "regex": "Pháp\\s*lí\\s*[:\\-]?\\s*(Sổ\\ Đỏ\\ riêng)",
+      "normalizer": "text",
+      "enabled": true,
+      "version": 1,
+      "evidence_ids": [],
+      "source_ids": [
+        "6aa8ee030324a1386ac65194"
+      ],
+      "created_at": "2026-10-20T15:49:58.086406+00:00"
+    },
+    {
+      "id": "legal_status_4c45c316fb",
+      "field": "legal_status",
+      "regex": "pháp\\s*lý\\s*[:\\-]?\\s*(SHR)",
+      "normalizer": "text",
+      "enabled": true,
+      "version": 1,
+      "evidence_ids": [],
+      "source_ids": [
+        "6aa8ee0b0324a1386ac6519b"
+      ],
+      "created_at": "2026-10-20T15:51:54.852776+00:00"
+    },
+    {
+      "id": "legal_status_bad005e525",
+      "field": "legal_status",
+      "regex": "Giấy\\s*tờ\\s*[:\\-]?\\s*(hợp\\ lệ)",
+      "normalizer": "text",
+      "enabled": true,
+      "version": 1,
+      "evidence_ids": [],
+      "source_ids": [
+        "6aa8ee160324a1386ac651a4"
+      ],
+      "created_at": "2026-10-20T15:54:31.556869+00:00"
+    },
+    {
+      "id": "legal_status_7f77872178",
+      "field": "legal_status",
+      "regex": "toàn\\s*bộ\\s*là\\s*[:\\-]?\\s*(đất\\ ở)",
+      "normalizer": "text",
+      "enabled": true,
+      "version": 1,
+      "evidence_ids": [],
+      "source_ids": [
+        "6aa8ee170324a1386ac651a5"
+      ],
+      "created_at": "2026-10-20T15:54:51.064958+00:00"
+    },
+    {
+      "id": "legal_status_711dfd0adf",
+      "field": "legal_status",
+      "regex": "Sổ\\s*[:\\-]?\\s*(đỏ)",
+      "normalizer": "text",
+      "enabled": true,
+      "version": 1,
+      "evidence_ids": [],
+      "source_ids": [
+        "6aa8ee2a0324a1386ac651ae"
+      ],
+      "created_at": "2026-10-20T15:57:44.871989+00:00"
+    },
+    {
+      "id": "legal_status_520aac5041",
+      "field": "legal_status",
+      "regex": "đất\\s*hồng\\s*[:\\-]?\\s*(ở\\ đô\\ thị)",
+      "normalizer": "text",
+      "enabled": true,
+      "version": 1,
+      "evidence_ids": [],
+      "source_ids": [
+        "6aa8ee380324a1386ac651bb"
+      ],
+      "created_at": "2026-10-20T16:02:27.732880+00:00"
+    },
+    {
+      "id": "legal_status_4eb8425d5d",
+      "field": "legal_status",
+      "regex": "Sổ\\s*sách\\s*đang\\s*trong\\s*quá\\s*trình\\s*[:\\-]?\\s*(tách\\ sổ)",
+      "normalizer": "text",
+      "enabled": true,
+      "version": 1,
+      "evidence_ids": [],
+      "source_ids": [
+        "6aa8ee400324a1386ac651c2"
+      ],
+      "created_at": "2026-10-20T16:04:43.563325+00:00"
+    },
+    {
+      "id": "legal_status_e87452a92a",
+      "field": "legal_status",
+      "regex": "200m2\\s*[:\\-]?\\s*(đất\\ ở\\ đô\\ thị)",
+      "normalizer": "text",
+      "enabled": true,
+      "version": 1,
+      "evidence_ids": [],
+      "source_ids": [
+        "6aa8ee410324a1386ac651c3"
+      ],
+      "created_at": "2026-10-20T16:05:02.690506+00:00"
+    },
+    {
+      "id": "legal_status_468f877aeb",
+      "field": "legal_status",
+      "regex": "Pháp\\s*lý\\s*[:\\-]?\\s*(Hợp\\ đồng\\ thuê\\ dài\\ hạn)",
+      "normalizer": "text",
+      "enabled": true,
+      "version": 1,
+      "evidence_ids": [],
+      "source_ids": [
+        "6aa8ee490324a1386ac651cb"
+      ],
+      "created_at": "2026-10-20T16:07:21.371799+00:00"
+    },
+    {
+      "id": "legal_status_54c36d65b3",
+      "field": "legal_status",
+      "regex": "Pháp\\s*lý\\s*[:\\-]?\\s*(Sở\\ hữu\\ lâu\\ dài)",
+      "normalizer": "text",
+      "enabled": true,
+      "version": 1,
+      "evidence_ids": [],
+      "source_ids": [
+        "6aa8ee550324a1386ac651d5"
+      ],
+      "created_at": "2026-10-20T16:10:12.570707+00:00"
+    },
+    {
+      "id": "legal_status_e1a654044a",
+      "field": "legal_status",
+      "regex": "PHÁP\\s*LÝ\\s*:\\s*[:\\-]?\\s*(Hợp\\ đồng\\ mua\\ bán)",
+      "normalizer": "text",
+      "enabled": true,
+      "version": 1,
+      "evidence_ids": [],
+      "source_ids": [
+        "6aa8ee620324a1386ac651e1"
+      ],
+      "created_at": "2026-10-20T16:14:08.603849+00:00"
+    },
+    {
+      "id": "legal_status_ce2d3109eb",
+      "field": "legal_status",
+      "regex": "Pháp\\s*lý\\s*[:\\-]?\\s*(rõ\\ ràng)",
+      "normalizer": "text",
+      "enabled": true,
+      "version": 1,
+      "evidence_ids": [],
+      "source_ids": [
+        "6aa8ee630324a1386ac651e2"
+      ],
+      "created_at": "2026-10-20T16:14:28.485323+00:00"
+    },
+    {
+      "id": "legal_status_77222a165c",
+      "field": "legal_status",
+      "regex": "Sổ\\s*[:\\-]?\\s*(lâu\\ dài)",
+      "normalizer": "text",
+      "enabled": true,
+      "version": 1,
+      "evidence_ids": [],
+      "source_ids": [
+        "6aa8ee670324a1386ac651e6"
+      ],
+      "created_at": "2026-10-20T16:15:41.642950+00:00"
+    },
+    {
+      "id": "legal_status_97ae68ada0",
+      "field": "legal_status",
+      "regex": "hoàn\\s*toàn\\s*[:\\-]?\\s*(thổ\\ cư)",
+      "normalizer": "text",
+      "enabled": true,
+      "version": 1,
+      "evidence_ids": [],
+      "source_ids": [
+        "6aa8ee680324a1386ac651e7"
+      ],
+      "created_at": "2026-10-20T16:16:00.760644+00:00"
+    },
+    {
+      "id": "legal_status_fb365724a3",
+      "field": "legal_status",
+      "regex": "Pháp\\s*lý\\s*[:\\-]?\\s*(Hợp\\ đồng\\ mua\\ bán)",
+      "normalizer": "text",
+      "enabled": true,
+      "version": 1,
+      "evidence_ids": [],
+      "source_ids": [
+        "6aa8ee720324a1386ac651f0"
+      ],
+      "created_at": "2026-10-20T16:19:03.911286+00:00"
+    },
+    {
+      "id": "legal_status_c778aca976",
+      "field": "legal_status",
+      "regex": "đầy\\s*đủ\\s*[:\\-]?\\s*(thổ\\ cư)",
+      "normalizer": "text",
+      "enabled": true,
+      "version": 1,
+      "evidence_ids": [],
+      "source_ids": [
+        "6aa8ee770324a1386ac651f4"
+      ],
+      "created_at": "2026-10-20T16:20:20.097281+00:00"
+    },
+    {
+      "id": "legal_status_818b81a7bd",
+      "field": "legal_status",
+      "regex": "m2\\s*[:\\-]?\\s*(thổ\\ cư)",
+      "normalizer": "text",
+      "enabled": true,
+      "version": 1,
+      "evidence_ids": [],
+      "source_ids": [
+        "6aa8ee940324a1386ac6520f"
+      ],
+      "created_at": "2026-10-20T16:29:09.391083+00:00"
+    },
+    {
+      "id": "legal_status_acc8b91dc1",
+      "field": "legal_status",
+      "regex": "Sổ\\s*sách\\s*[:\\-]?\\s*(đầy\\ đủ)",
+      "normalizer": "text",
+      "enabled": true,
+      "version": 1,
+      "evidence_ids": [],
+      "source_ids": [
+        "6aa8ee950324a1386ac65210"
+      ],
+      "created_at": "2026-10-20T16:29:28.898447+00:00"
+    },
+    {
+      "id": "legal_status_805cad2c67",
+      "field": "legal_status",
+      "regex": "đất\\s*[:\\-]?\\s*(thổ\\ cư)",
+      "normalizer": "text",
+      "enabled": true,
+      "version": 1,
+      "evidence_ids": [],
+      "source_ids": [
+        "6aa8eeab0324a1386ac65224"
+      ],
+      "created_at": "2026-10-20T16:36:04.481664+00:00"
+    },
+    {
+      "id": "legal_status_f6128047e6",
+      "field": "legal_status",
+      "regex": "Giấy\\s*tờ\\s*[:\\-]?\\s*(đầy\\ đủ)",
+      "normalizer": "text",
+      "enabled": true,
+      "version": 1,
+      "evidence_ids": [],
+      "source_ids": [
+        "6aa8eead0324a1386ac65225"
+      ],
+      "created_at": "2026-10-20T16:36:20.825826+00:00"
+    },
+    {
+      "id": "legal_status_fe2dcd186c",
+      "field": "legal_status",
+      "regex": "đang\\s*có\\s*[:\\-]?\\s*(hợp\\ đồng\\ thuê)",
+      "normalizer": "text",
+      "enabled": true,
+      "version": 1,
+      "evidence_ids": [],
+      "source_ids": [
+        "6aa8eec00324a1386ac65232"
+      ],
+      "created_at": "2026-10-20T16:40:32.266331+00:00"
+    },
+    {
+      "id": "legal_status_686b1f9632",
+      "field": "legal_status",
+      "regex": "Sổ\\s*mới\\s*[:\\-]?\\s*(hoàn\\ công\\ đầy\\ đủ)",
+      "normalizer": "text",
+      "enabled": true,
+      "version": 1,
+      "evidence_ids": [],
+      "source_ids": [
+        "6aa8eecd0324a1386ac65240"
+      ],
+      "created_at": "2026-10-20T16:44:50.161471+00:00"
+    },
+    {
+      "id": "legal_status_49b93cc6c9",
+      "field": "legal_status",
+      "regex": "sở\\s*hữu\\s*[:\\-]?\\s*(lâu\\ dài)",
+      "normalizer": "text",
+      "enabled": true,
+      "version": 1,
+      "evidence_ids": [],
+      "source_ids": [
+        "6aa8f4880324a1386ac6526b"
+      ],
+      "created_at": "2026-10-20T16:58:34.973208+00:00"
+    },
+    {
+      "id": "legal_status_aae6ec4a19",
+      "field": "legal_status",
+      "regex": "đã\\s*[:\\-]?\\s*(hoàn\\ công)",
+      "normalizer": "text",
+      "enabled": true,
+      "version": 1,
+      "evidence_ids": [],
+      "source_ids": [
+        "6aa8f48b0324a1386ac65270"
+      ],
+      "created_at": "2026-10-20T17:00:02.394260+00:00"
+    },
+    {
+      "id": "legal_status_4779a2f180",
+      "field": "legal_status",
+      "regex": "sổ\\s*[:\\-]?\\s*(sẵn)",
+      "normalizer": "text",
+      "enabled": true,
+      "version": 1,
+      "evidence_ids": [],
+      "source_ids": [
+        "6aa8f48c0324a1386ac65272"
+      ],
+      "created_at": "2026-10-20T17:00:40.216407+00:00"
+    }
+  ],
+  "policy": {
+    "priority": 50,
+    "ignore_case": true,
+    "selection": "first",
+    "on_overlap": "skip",
+    "context": {
+      "before_chars": 0,
+      "delimiters": [],
+      "require_any": [],
+      "exclude_any": []
+    }
+  }
+}

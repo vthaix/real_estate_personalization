@@ -1,0 +1,139 @@
+{
+  "field": "bedroom",
+  "version": 8,
+  "rules": [
+    {
+      "id": "bedroom_pn_before",
+      "field": "bedroom",
+      "regex": "\\bPN\\s*[:：]?\\s*(\\d{1,2})(?!\\d)",
+      "normalizer": "integer",
+      "enabled": true,
+      "version": 1,
+      "policy": {
+        "priority": 74,
+        "ignore_case": true,
+        "selection": "first",
+        "on_overlap": "skip",
+        "context": {
+          "before_chars": 0,
+          "delimiters": [],
+          "require_any": [],
+          "exclude_any": []
+        }
+      }
+    },
+    {
+      "id": "bedroom_pn_after",
+      "field": "bedroom",
+      "regex": "(?<!\\w)(\\d{1,2})\\s*PN\\b",
+      "normalizer": "integer",
+      "enabled": true,
+      "version": 1,
+      "policy": {
+        "priority": 75,
+        "ignore_case": true,
+        "selection": "first",
+        "on_overlap": "skip",
+        "context": {
+          "before_chars": 0,
+          "delimiters": [],
+          "require_any": [],
+          "exclude_any": []
+        }
+      }
+    },
+    {
+      "id": "bedroom_label",
+      "field": "bedroom",
+      "regex": "\\bSố\\s*phòng\\s*ngủ\\s*[:：]\\s*(\\d{1,2})(?!\\d)",
+      "normalizer": "integer",
+      "enabled": true,
+      "version": 1,
+      "policy": {
+        "priority": 85,
+        "ignore_case": true,
+        "selection": "first",
+        "on_overlap": "skip",
+        "context": {
+          "before_chars": 0,
+          "delimiters": [],
+          "require_any": [],
+          "exclude_any": []
+        }
+      }
+    },
+    {
+      "id": "bedroom_number",
+      "field": "bedroom",
+      "regex": "(\\d+)\\s*(?:pn|phòng\\s*ngủ)\\b",
+      "normalizer": "integer",
+      "confidence": 0.95,
+      "enabled": true,
+      "version": 1
+    },
+    {
+      "id": "bedroom_987d0d52a1",
+      "field": "bedroom",
+      "regex": "phòng\\s*ngủ\\s*riêng\\s*[:\\-]?\\s*(\\d+)",
+      "normalizer": "integer",
+      "enabled": true,
+      "version": 1,
+      "evidence_ids": [],
+      "source_ids": [
+        "demo-002"
+      ],
+      "created_at": "2026-10-20T09:44:52.995085+00:00"
+    },
+    {
+      "id": "bedroom_6aa2593454",
+      "field": "bedroom",
+      "regex": "Số\\s*phòng\\s*ngủ\\s*[:\\-]?\\s*(\\d+)",
+      "normalizer": "integer",
+      "enabled": true,
+      "version": 1,
+      "evidence_ids": [],
+      "source_ids": [
+        "6aa8edcf0324a1386ac6516b"
+      ],
+      "created_at": "2026-10-20T15:36:46.446474+00:00"
+    },
+    {
+      "id": "bedroom_a743dd0dfa",
+      "field": "bedroom",
+      "regex": "(\\d+)\\s*[:\\-]?\\s*PN",
+      "normalizer": "integer",
+      "enabled": true,
+      "version": 1,
+      "evidence_ids": [],
+      "source_ids": [
+        "6aa8eeb60324a1386ac6522d"
+      ],
+      "created_at": "2026-10-20T16:39:03.052102+00:00"
+    },
+    {
+      "id": "bedroom_9381009f1d",
+      "field": "bedroom",
+      "regex": "(\\d+)\\s*[:\\-]?\\s*ngủ",
+      "normalizer": "integer",
+      "enabled": true,
+      "version": 1,
+      "evidence_ids": [],
+      "source_ids": [
+        "6aa8f3070324a1386ac65252"
+      ],
+      "created_at": "2026-10-20T16:50:19.968135+00:00"
+    }
+  ],
+  "policy": {
+    "priority": 50,
+    "ignore_case": true,
+    "selection": "first",
+    "on_overlap": "skip",
+    "context": {
+      "before_chars": 0,
+      "delimiters": [],
+      "require_any": [],
+      "exclude_any": []
+    }
+  }
+}

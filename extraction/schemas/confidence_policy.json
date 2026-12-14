@@ -1,0 +1,10 @@
+{
+  "version": "evidence-v1",
+  "base_validated": 0.40,
+  "per_independent_source": 0.08,
+  "max_counted_sources": 7,
+  "per_extra_value": 0.04,
+  "max_counted_extra_values": 2,
+  "cross_site_bonus": 0.04,
+  "max_conf": 0.95
+}

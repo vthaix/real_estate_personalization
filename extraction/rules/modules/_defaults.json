@@ -1,0 +1,22 @@
+{
+  "policy": {
+    "priority": 50,
+    "ignore_case": true,
+    "selection": "first",
+    "on_overlap": "skip",
+    "context": {
+      "before_chars": 0,
+      "delimiters": [],
+      "require_any": [],
+      "exclude_any": []
+    }
+  },
+  "learning": {
+    "value_patterns": {
+      "integer": "\\d+",
+      "float": "\\d+(?:[.,]\\d+)?"
+    },
+    "separator_regex": "\\s*[:\\-]?\\s*",
+    "keyword_space_regex": "\\s*"
+  }
+}

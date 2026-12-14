@@ -1,0 +1,36 @@
+{
+  "field": "ward",
+  "version": 80,
+  "policy": {
+    "priority": 50,
+    "ignore_case": true,
+    "selection": "first",
+    "on_overlap": "skip",
+    "context": {
+      "before_chars": 0,
+      "delimiters": [],
+      "require_any": [],
+      "exclude_any": []
+    }
+  },
+  "rules": [
+    {
+      "id": "ward_labeled_header",
+      "field": "ward",
+      "regex": "(?<!Thị )\\b(?:Phường|Xã|Thị\\s*trấn)\\s*[:\\-]?\\s*((?!\\b(?:Mua|Bán|Nhà|Đất|Chung|Khu|Căn|Thị|Quận|Huyện|Phường|Xã|Shop\\w*|Pent\\w*)\\b)[\\wÀ-ỹ-]+(?:\\s+(?!\\b(?:Mua|Bán|Nhà|Đất|Chung|Khu|Căn|Thị|Quận|Huyện|Phường|Xã|Shop\\w*|Pent\\w*)\\b)[\\wÀ-ỹ-]+){0,3})(?=\\s+(?:Diện\\s*tích|Giá|Ngày\\s*đăng|Mã\\s*tin)\\s*:)",
+      "normalizer": "text",
+      "policy": {
+        "priority": 45,
+        "ignore_case": true,
+        "selection": "first",
+        "on_overlap": "skip",
+        "context": {
+          "before_chars": 0,
+          "delimiters": [],
+          "require_any": [],
+          "exclude_any": []
+        }
+      }
+    }
+  ]
+}

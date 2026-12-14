@@ -1,0 +1,104 @@
+{
+  "provinces": {
+    "79": [
+      "TP HCM",
+      "TPHCM",
+      "HCM",
+      "Sài Gòn"
+    ],
+    "77": [
+      "BRVT"
+    ],
+    "46": [
+      "Thừa Thiên Huế"
+    ]
+  },
+  "districts": {
+    "31": {
+      "Kinh Dương": "Dương Kinh"
+    },
+    "52": {
+      "Qui Nhơn": "Quy Nhơn"
+    },
+    "77": {
+      "Tân Thành": "Phú Mỹ"
+    }
+  },
+  "merged_provinces": {
+    "Tuyên Quang": [
+      "Hà Giang"
+    ],
+    "Lào Cai": [
+      "Yên Bái"
+    ],
+    "Thái Nguyên": [
+      "Bắc Kạn"
+    ],
+    "Phú Thọ": [
+      "Vĩnh Phúc",
+      "Hòa Bình"
+    ],
+    "Bắc Ninh": [
+      "Bắc Giang"
+    ],
+    "Hưng Yên": [
+      "Thái Bình"
+    ],
+    "Hải Phòng": [
+      "Hải Dương"
+    ],
+    "Ninh Bình": [
+      "Hà Nam",
+      "Nam Định"
+    ],
+    "Quảng Trị": [
+      "Quảng Bình"
+    ],
+    "Đà Nẵng": [
+      "Quảng Nam"
+    ],
+    "Quảng Ngãi": [
+      "Kon Tum"
+    ],
+    "Gia Lai": [
+      "Bình Định"
+    ],
+    "Khánh Hòa": [
+      "Ninh Thuận"
+    ],
+    "Lâm Đồng": [
+      "Đắk Nông",
+      "Bình Thuận"
+    ],
+    "Đắk Lắk": [
+      "Phú Yên"
+    ],
+    "Hồ Chí Minh": [
+      "Bình Dương",
+      "Bà Rịa - Vũng Tàu"
+    ],
+    "Đồng Nai": [
+      "Bình Phước"
+    ],
+    "Tây Ninh": [
+      "Long An"
+    ],
+    "Cần Thơ": [
+      "Sóc Trăng",
+      "Hậu Giang"
+    ],
+    "Vĩnh Long": [
+      "Bến Tre",
+      "Trà Vinh"
+    ],
+    "Đồng Tháp": [
+      "Tiền Giang"
+    ],
+    "Cà Mau": [
+      "Bạc Liêu"
+    ],
+    "An Giang": [
+      "Kiên Giang"
+    ]
+  }
+}

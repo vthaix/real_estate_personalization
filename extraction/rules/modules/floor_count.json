@@ -1,0 +1,80 @@
+{
+  "field": "floor_count",
+  "version": 6,
+  "rules": [
+    {
+      "id": "floor_x_t",
+      "field": "floor_count",
+      "regex": "(?<!\\w)x\\s*(\\d{1,2})\\s*T\\b",
+      "normalizer": "integer",
+      "enabled": true,
+      "version": 1,
+      "policy": {
+        "priority": 75,
+        "ignore_case": true,
+        "selection": "first",
+        "on_overlap": "skip",
+        "context": {
+          "before_chars": 0,
+          "delimiters": [],
+          "require_any": [],
+          "exclude_any": []
+        }
+      }
+    },
+    {
+      "id": "floor_label",
+      "field": "floor_count",
+      "regex": "\\b(?:Số\\s*tầng|Tầng)\\s*[:：]\\s*(\\d{1,2})(?!\\d)",
+      "normalizer": "integer",
+      "enabled": true,
+      "version": 1,
+      "policy": {
+        "priority": 85,
+        "ignore_case": true,
+        "selection": "first",
+        "on_overlap": "skip",
+        "context": {
+          "before_chars": 0,
+          "delimiters": [],
+          "require_any": [],
+          "exclude_any": []
+        }
+      }
+    },
+    {
+      "id": "floor_number",
+      "field": "floor_count",
+      "regex": "(?<!\\w)(\\d{1,2})\\s*(?:tầng|lầu)\\b",
+      "normalizer": "integer",
+      "confidence": 0.95,
+      "enabled": true,
+      "version": 1
+    },
+    {
+      "id": "floor_count_33c231a525",
+      "field": "floor_count",
+      "regex": "\\bTầng\\s*[:\\-]?\\s*(\\d{1,2})(?!\\d)",
+      "normalizer": "integer",
+      "enabled": true,
+      "version": 1,
+      "evidence_ids": [],
+      "source_ids": [
+        "6aa8f47a0324a1386ac65256"
+      ],
+      "created_at": "2026-10-20T16:51:31.938987+00:00"
+    }
+  ],
+  "policy": {
+    "priority": 50,
+    "ignore_case": true,
+    "selection": "first",
+    "on_overlap": "skip",
+    "context": {
+      "before_chars": 0,
+      "delimiters": [],
+      "require_any": [],
+      "exclude_any": []
+    }
+  }
+}

@@ -1,0 +1,2011 @@
+{
+ "inputs": [
+  "crawl_20261124_150635.json",
+  "data_01.json"
+ ],
+ "min_listings": 2,
+ "streets": {
+  "01": {
+   "70": {
+    "name": "70",
+    "listings": 1,
+    "districts": [
+     "Nam Từ Liêm"
+    ]
+   },
+   "cương kiên": {
+    "name": "Cương Kiên",
+    "listings": 1,
+    "districts": [
+     "Nam Từ Liêm"
+    ]
+   },
+   "cổ linh": {
+    "name": "Cổ Linh",
+    "listings": 4,
+    "districts": [
+     "Long Biên"
+    ]
+   },
+   "giải phóng": {
+    "name": "Giải Phóng",
+    "listings": 5,
+    "districts": [
+     "Hoàng Mai"
+    ]
+   },
+   "giảng võ": {
+    "name": "Giảng Võ",
+    "listings": 2,
+    "districts": [
+     "Đống Đa"
+    ]
+   },
+   "hoàng đạo thúy": {
+    "name": "Hoàng Đạo Thúy",
+    "listings": 3,
+    "districts": [
+     "Cầu Giấy"
+    ]
+   },
+   "hàm nghi": {
+    "name": "Hàm Nghi",
+    "listings": 4,
+    "districts": [
+     "Nam Từ Liêm"
+    ]
+   },
+   "hàng bài": {
+    "name": "Hàng Bài",
+    "listings": 1,
+    "districts": [
+     "Hoàn Kiếm"
+    ]
+   },
+   "khương trung": {
+    "name": "Khương Trung",
+    "listings": 3,
+    "districts": [
+     "Thanh Xuân"
+    ]
+   },
+   "láng": {
+    "name": "Láng",
+    "listings": 2,
+    "districts": [
+     "Đống Đa"
+    ]
+   },
+   "lê quang đạo": {
+    "name": "Lê Quang Đạo",
+    "listings": 7,
+    "districts": [
+     "Hà Đông",
+     "Nam Từ Liêm",
+     "Sơn Tây"
+    ]
+   },
+   "lê trọng tấn": {
+    "name": "Lê Trọng Tấn",
+    "listings": 6,
+    "districts": [
+     "Hoài Đức",
+     "Hà Đông"
+    ]
+   },
+   "lê văn lương": {
+    "name": "Lê Văn Lương",
+    "listings": 4,
+    "districts": [
+     "Nam Từ Liêm",
+     "Thanh Xuân"
+    ]
+   },
+   "lò đúc": {
+    "name": "Lò Đúc",
+    "listings": 2,
+    "districts": [
+     "Hai Bà Trưng"
+    ]
+   },
+   "lĩnh nam": {
+    "name": "Lĩnh Nam",
+    "listings": 4,
+    "districts": [
+     "Hoàng Mai"
+    ]
+   },
+   "lạc long quân": {
+    "name": "Lạc Long Quân",
+    "listings": 2,
+    "districts": [
+     "Tây Hồ"
+    ]
+   },
+   "mỗ lao": {
+    "name": "Mỗ Lao",
+    "listings": 1,
+    "districts": [
+     "Hà Đông"
+    ]
+   },
+   "nghi tàm": {
+    "name": "Nghi Tàm",
+    "listings": 2,
+    "districts": [
+     "Tây Hồ"
+    ]
+   },
+   "nguyên hồng": {
+    "name": "Nguyên Hồng",
+    "listings": 2,
+    "districts": [
+     "Ba Đình",
+     "Đống Đa"
+    ]
+   },
+   "nguyễn chí thanh": {
+    "name": "Nguyễn Chí Thanh",
+    "listings": 3,
+    "districts": [
+     "Đống Đa"
+    ]
+   },
+   "nguyễn cơ thạch": {
+    "name": "Nguyễn Cơ Thạch",
+    "listings": 2,
+    "districts": [
+     "Nam Từ Liêm"
+    ]
+   },
+   "nguyễn thanh bình": {
+    "name": "Nguyễn Thanh Bình",
+    "listings": 1,
+    "districts": [
+     "Hà Đông"
+    ]
+   },
+   "nguyễn trãi": {
+    "name": "Nguyễn Trãi",
+    "listings": 3,
+    "districts": [
+     "Thanh Xuân"
+    ]
+   },
+   "nguyễn văn giáp": {
+    "name": "Nguyễn Văn Giáp",
+    "listings": 1,
+    "districts": [
+     "Nam Từ Liêm"
+    ]
+   },
+   "nguyễn văn huyên": {
+    "name": "Nguyễn Văn Huyên",
+    "listings": 1,
+    "districts": [
+     "Cầu Giấy"
+    ]
+   },
+   "nguyễn xiển": {
+    "name": "Nguyễn Xiển",
+    "listings": 2,
+    "districts": [
+     "Thanh Trì"
+    ]
+   },
+   "ngô gia tự": {
+    "name": "Ngô Gia Tự",
+    "listings": 2,
+    "districts": [
+     "Long Biên"
+    ]
+   },
+   "ngô thì nhậm": {
+    "name": "Ngô Thì Nhậm",
+    "listings": 1,
+    "districts": [
+     "Hà Đông"
+    ]
+   },
+   "ngọc hồi": {
+    "name": "Ngọc Hồi",
+    "listings": 3,
+    "districts": [
+     "Thanh Trì"
+    ]
+   },
+   "ngọc thụy": {
+    "name": "Ngọc Thụy",
+    "listings": 4,
+    "districts": [
+     "Long Biên"
+    ]
+   },
+   "phan trọng tuệ": {
+    "name": "Phan Trọng Tuệ",
+    "listings": 1,
+    "districts": [
+     "Hà Đông"
+    ]
+   },
+   "phúc lợi": {
+    "name": "Phúc Lợi",
+    "listings": 2,
+    "districts": [
+     "Long Biên"
+    ]
+   },
+   "phạm hùng": {
+    "name": "Phạm Hùng",
+    "listings": 1,
+    "districts": [
+     "Nam Từ Liêm"
+    ]
+   },
+   "quan nhân": {
+    "name": "Quan Nhân",
+    "listings": 2,
+    "districts": [
+     "Thanh Xuân"
+    ]
+   },
+   "quang trung": {
+    "name": "Quang Trung",
+    "listings": 4,
+    "districts": [
+     "Hà Đông"
+    ]
+   },
+   "quảng bà": {
+    "name": "Quảng Bà",
+    "listings": 2,
+    "districts": [
+     "Tây Hồ"
+    ]
+   },
+   "thanh niên": {
+    "name": "Thanh Niên",
+    "listings": 2,
+    "districts": [
+     "Tây Hồ"
+    ]
+   },
+   "thọ lão": {
+    "name": "Thọ Lão",
+    "listings": 2,
+    "districts": [
+     "Hai Bà Trưng"
+    ]
+   },
+   "trung văn": {
+    "name": "Trung Văn",
+    "listings": 4,
+    "districts": [
+     "Nam Từ Liêm"
+    ]
+   },
+   "trần hòa": {
+    "name": "Trần Hòa",
+    "listings": 2,
+    "districts": [
+     "Hoàng Mai"
+    ]
+   },
+   "trần phú": {
+    "name": "Trần Phú",
+    "listings": 2,
+    "districts": [
+     "Hà Đông"
+    ]
+   },
+   "trần thái tông": {
+    "name": "Trần Thái Tông",
+    "listings": 1,
+    "districts": [
+     "Cầu Giấy"
+    ]
+   },
+   "tôn đức thắng": {
+    "name": "Tôn Đức Thắng",
+    "listings": 3,
+    "districts": [
+     "Đống Đa"
+    ]
+   },
+   "tố hữu": {
+    "name": "Tố Hữu",
+    "listings": 6,
+    "districts": [
+     "Hà Đông",
+     "Nam Từ Liêm"
+    ]
+   },
+   "từ hoa": {
+    "name": "Từ Hoa",
+    "listings": 2,
+    "districts": [
+     "Tây Hồ"
+    ]
+   },
+   "võ chí công": {
+    "name": "Võ Chí Công",
+    "listings": 2,
+    "districts": [
+     "Tây Hồ"
+    ]
+   },
+   "văn phú": {
+    "name": "Văn Phú",
+    "listings": 1,
+    "districts": [
+     "Hà Đông"
+    ]
+   },
+   "vũ trọng phụng": {
+    "name": "Vũ Trọng Phụng",
+    "listings": 3,
+    "districts": [
+     "Thanh Xuân"
+    ]
+   },
+   "vũ xuân thiều": {
+    "name": "Vũ Xuân Thiều",
+    "listings": 4,
+    "districts": [
+     "Long Biên"
+    ]
+   },
+   "vương thừa vũ": {
+    "name": "Vương Thừa Vũ",
+    "listings": 3,
+    "districts": [
+     "Thanh Xuân"
+    ]
+   },
+   "vạn phúc": {
+    "name": "Vạn Phúc",
+    "listings": 3,
+    "districts": [
+     "Ba Đình",
+     "Hà Đông"
+    ]
+   },
+   "xuân đỉnh": {
+    "name": "Xuân Đỉnh",
+    "listings": 1,
+    "districts": [
+     "Bắc Từ Liêm"
+    ]
+   },
+   "đại lộ thăng long": {
+    "name": "Đại lộ Thăng Long",
+    "listings": 1,
+    "districts": [
+     "Hoài Đức"
+    ]
+   },
+   "đống đa": {
+    "name": "Đống Đa",
+    "listings": 2,
+    "districts": [
+     "Đống Đa"
+    ]
+   }
+  },
+  "19": {
+   "quang trung": {
+    "name": "Quang Trung",
+    "listings": 1,
+    "districts": [
+     "Thái Nguyên"
+    ]
+   }
+  },
+  "22": {
+   "hoàng quốc việt": {
+    "name": "Hoàng Quốc Việt",
+    "listings": 5,
+    "districts": [
+     "Hạ Long"
+    ]
+   }
+  },
+  "25": {
+   "nguyễn du": {
+    "name": "Nguyễn Du",
+    "listings": 2,
+    "districts": [
+     "Việt Trì"
+    ]
+   }
+  },
+  "27": {
+   "trần phú": {
+    "name": "Trần Phú",
+    "listings": 2,
+    "districts": [
+     "Từ Sơn"
+    ]
+   },
+   "tô quyền": {
+    "name": "Tô Quyền",
+    "listings": 1,
+    "districts": [
+     "Thuận Thành"
+    ]
+   }
+  },
+  "31": {
+   "mê linh": {
+    "name": "Mê Linh",
+    "listings": 2,
+    "districts": [
+     "Lê Chân"
+    ]
+   },
+   "nguyễn bỉnh khiêm": {
+    "name": "Nguyễn Bỉnh Khiêm",
+    "listings": 1,
+    "districts": [
+     "Hải An"
+    ]
+   },
+   "thiên lôi": {
+    "name": "Thiên Lôi",
+    "listings": 2,
+    "districts": [
+     "Lê Chân"
+    ]
+   }
+  },
+  "33": {
+   "196": {
+    "name": "196",
+    "listings": 6,
+    "districts": [
+     "Mỹ Hào"
+    ]
+   }
+  },
+  "36": {
+   "cù chính lan": {
+    "name": "Cù Chính Lan",
+    "listings": 4,
+    "districts": [
+     "Nam Định"
+    ]
+   },
+   "giải phóng": {
+    "name": "Giải Phóng",
+    "listings": 3,
+    "districts": [
+     "Nam Định"
+    ]
+   },
+   "hoàng hoa thám": {
+    "name": "Hoàng Hoa Thám",
+    "listings": 2,
+    "districts": [
+     "Nam Định"
+    ]
+   },
+   "lê hồng sơn": {
+    "name": "Lê Hồng Sơn",
+    "listings": 2,
+    "districts": [
+     "Nam Định"
+    ]
+   },
+   "nguyễn bính": {
+    "name": "Nguyễn Bính",
+    "listings": 2,
+    "districts": [
+     "Nam Định"
+    ]
+   },
+   "phù long": {
+    "name": "Phù Long",
+    "listings": 2,
+    "districts": [
+     "Nam Định"
+    ]
+   },
+   "phù nghĩa": {
+    "name": "Phù Nghĩa",
+    "listings": 3,
+    "districts": [
+     "Nam Định"
+    ]
+   },
+   "thái bình": {
+    "name": "Thái Bình",
+    "listings": 5,
+    "districts": [
+     "Nam Định"
+    ]
+   },
+   "trường chinh": {
+    "name": "Trường Chinh",
+    "listings": 5,
+    "districts": [
+     "Nam Định"
+    ]
+   },
+   "trần bích san": {
+    "name": "Trần Bích San",
+    "listings": 2,
+    "districts": [
+     "Nam Định"
+    ]
+   },
+   "trần huy liệu": {
+    "name": "Trần Huy Liệu",
+    "listings": 7,
+    "districts": [
+     "Nam Định"
+    ]
+   },
+   "trần hưng đạo": {
+    "name": "Trần Hưng Đạo",
+    "listings": 2,
+    "districts": [
+     "Nam Định"
+    ]
+   },
+   "trần đăng ninh": {
+    "name": "Trần Đăng Ninh",
+    "listings": 4,
+    "districts": [
+     "Nam Định"
+    ]
+   },
+   "văn cao": {
+    "name": "Văn Cao",
+    "listings": 3,
+    "districts": [
+     "Nam Định"
+    ]
+   },
+   "điện biên": {
+    "name": "Điện Biên",
+    "listings": 4,
+    "districts": [
+     "Nam Định"
+    ]
+   },
+   "đô thị": {
+    "name": "Đô Thị",
+    "listings": 2,
+    "districts": [
+     "Nam Định"
+    ]
+   },
+   "đệ tứ": {
+    "name": "Đệ Tứ",
+    "listings": 2,
+    "districts": [
+     "Nam Định"
+    ]
+   }
+  },
+  "40": {
+   "lê mao": {
+    "name": "Lê Mao",
+    "listings": 1,
+    "districts": [
+     "Vinh"
+    ]
+   }
+  },
+  "46": {
+   "nguyễn văn linh": {
+    "name": "Nguyễn Văn Linh",
+    "listings": 3,
+    "districts": [
+     "Hương Trà"
+    ]
+   },
+   "võ nguyên giáp": {
+    "name": "Võ Nguyên Giáp",
+    "listings": 2,
+    "districts": [
+     "Huế"
+    ]
+   }
+  },
+  "48": {
+   "29 3": {
+    "name": "29/3",
+    "listings": 1,
+    "districts": [
+     "Cẩm Lệ"
+    ]
+   },
+   "lê văn duyệt": {
+    "name": "Lê Văn Duyệt",
+    "listings": 2,
+    "districts": [
+     "Sơn Trà"
+    ]
+   },
+   "lê đức thọ": {
+    "name": "Lê Đức Thọ",
+    "listings": 21,
+    "districts": [
+     "Sơn Trà"
+    ]
+   },
+   "minh mạng": {
+    "name": "Minh Mạng",
+    "listings": 3,
+    "districts": [
+     "Ngũ Hành Sơn"
+    ]
+   },
+   "nguyễn phước lan": {
+    "name": "Nguyễn Phước Lan",
+    "listings": 3,
+    "districts": [
+     "Ngũ Hành Sơn"
+    ]
+   },
+   "nguyễn tất thành": {
+    "name": "Nguyễn Tất Thành",
+    "listings": 2,
+    "districts": [
+     "Liên Chiểu"
+    ]
+   },
+   "võ nguyên giáp": {
+    "name": "Võ Nguyên Giáp",
+    "listings": 6,
+    "districts": [
+     "Ngũ Hành Sơn",
+     "Sơn Trà"
+    ]
+   },
+   "điện biên phủ": {
+    "name": "Điện Biên Phủ",
+    "listings": 12,
+    "districts": [
+     "Thanh Khê"
+    ]
+   }
+  },
+  "56": {
+   "a3": {
+    "name": "A3",
+    "listings": 1,
+    "districts": [
+     "Nha Trang"
+    ]
+   },
+   "cửu long": {
+    "name": "Cửu Long",
+    "listings": 2,
+    "districts": [
+     "Nha Trang"
+    ]
+   },
+   "phạm hồng thái": {
+    "name": "Phạm Hồng Thái",
+    "listings": 2,
+    "districts": [
+     "Nha Trang"
+    ]
+   },
+   "trần nguyên hãn": {
+    "name": "Trần Nguyên Hãn",
+    "listings": 2,
+    "districts": [
+     "Nha Trang"
+    ]
+   },
+   "trần phú": {
+    "name": "Trần Phú",
+    "listings": 2,
+    "districts": [
+     "Nha Trang"
+    ]
+   }
+  },
+  "58": {
+   "thống nhất": {
+    "name": "Thống Nhất",
+    "listings": 2,
+    "districts": [
+     "Phan Rang - Tháp Chàm"
+    ]
+   }
+  },
+  "62": {
+   "tô hiến thành": {
+    "name": "Tô Hiến Thành",
+    "listings": 2,
+    "districts": [
+     "Đắk Hà"
+    ]
+   }
+  },
+  "66": {
+   "hà huy tập": {
+    "name": "Hà Huy Tập",
+    "listings": 4,
+    "districts": [
+     "Buôn Ma Thuột"
+    ]
+   }
+  },
+  "68": {
+   "hùng vương": {
+    "name": "Hùng Vương",
+    "listings": 2,
+    "districts": [
+     "Đà Lạt"
+    ]
+   },
+   "khe sanh": {
+    "name": "Khe Sanh",
+    "listings": 2,
+    "districts": [
+     "Đà Lạt"
+    ]
+   },
+   "phan bội châu": {
+    "name": "Phan Bội Châu",
+    "listings": 2,
+    "districts": [
+     "Đà Lạt",
+     "Đức Trọng"
+    ]
+   }
+  },
+  "70": {
+   "cao bá quát": {
+    "name": "Cao Bá Quát",
+    "listings": 3,
+    "districts": [
+     "Chơn Thành"
+    ]
+   }
+  },
+  "74": {
+   "bà huyện thanh quan": {
+    "name": "Bà Huyện Thanh Quan",
+    "listings": 1,
+    "districts": [
+     "Dĩ An"
+    ]
+   },
+   "bờ bao sông sài gòn": {
+    "name": "Bờ Bao Sông Sài Gòn",
+    "listings": 1,
+    "districts": [
+     "Thuận An"
+    ]
+   },
+   "dĩ an": {
+    "name": "Dĩ An",
+    "listings": 1,
+    "districts": [
+     "Dĩ An"
+    ]
+   },
+   "hồ văn cống": {
+    "name": "Hồ Văn Cống",
+    "listings": 10,
+    "districts": [
+     "Thủ Dầu Một"
+    ]
+   },
+   "lái thiêu 14": {
+    "name": "Lái Thiêu 14",
+    "listings": 2,
+    "districts": [
+     "Thuận An"
+    ]
+   },
+   "mỹ phước tân vạn": {
+    "name": "Mỹ Phước Tân Vạn",
+    "listings": 2,
+    "districts": [
+     "Bến Cát"
+    ]
+   },
+   "nguyễn chí thanh": {
+    "name": "Nguyễn Chí Thanh",
+    "listings": 1,
+    "districts": [
+     "Thuận An"
+    ]
+   },
+   "nguyễn thị minh khai": {
+    "name": "Nguyễn Thị Minh Khai",
+    "listings": 1,
+    "districts": [
+     "Thuận An"
+    ]
+   },
+   "nguyễn tri phương": {
+    "name": "Nguyễn Tri Phương",
+    "listings": 3,
+    "districts": [
+     "Dĩ An"
+    ]
+   },
+   "phạm văn đồng": {
+    "name": "Phạm Văn Đồng",
+    "listings": 2,
+    "districts": [
+     "Dĩ An"
+    ]
+   },
+   "ql 13": {
+    "name": "QL 13",
+    "listings": 1,
+    "districts": [
+     "Thuận An"
+    ]
+   },
+   "ql 1a": {
+    "name": "QL 1A",
+    "listings": 1,
+    "districts": [
+     "Thuận An"
+    ]
+   },
+   "ql 1k": {
+    "name": "QL 1K",
+    "listings": 1,
+    "districts": [
+     "Dĩ An"
+    ]
+   },
+   "số 4": {
+    "name": "Số 4",
+    "listings": 1,
+    "districts": [
+     "Dĩ An"
+    ]
+   },
+   "thống nhất": {
+    "name": "Thống Nhất",
+    "listings": 2,
+    "districts": [
+     "Dĩ An"
+    ]
+   },
+   "trần hưng đạo": {
+    "name": "Trần Hưng Đạo",
+    "listings": 4,
+    "districts": [
+     "Dĩ An"
+    ]
+   },
+   "trần quang diệu": {
+    "name": "Trần Quang Diệu",
+    "listings": 3,
+    "districts": [
+     "Dĩ An"
+    ]
+   },
+   "tố hữu": {
+    "name": "Tố Hữu",
+    "listings": 6,
+    "districts": [
+     "Tân Uyên"
+    ]
+   },
+   "đt 743": {
+    "name": "ĐT 743",
+    "listings": 1,
+    "districts": [
+     "Thuận An"
+    ]
+   },
+   "đông minh": {
+    "name": "Đông Minh",
+    "listings": 2,
+    "districts": [
+     "Dĩ An"
+    ]
+   },
+   "đại lộ bình dương": {
+    "name": "Đại Lộ Bình Dương",
+    "listings": 1,
+    "districts": [
+     "Thuận An"
+    ]
+   }
+  },
+  "75": {
+   "30 4": {
+    "name": "30/4",
+    "listings": 1,
+    "districts": [
+     "Trảng Bom"
+    ]
+   },
+   "hl 2": {
+    "name": "HL 2",
+    "listings": 2,
+    "districts": [
+     "Biên Hòa"
+    ]
+   },
+   "nguyễn ái quốc": {
+    "name": "Nguyễn Ái Quốc",
+    "listings": 2,
+    "districts": [
+     "Nhơn Trạch"
+    ]
+   },
+   "phan trung": {
+    "name": "Phan Trung",
+    "listings": 2,
+    "districts": [
+     "Biên Hòa"
+    ]
+   },
+   "phạm văn diêu": {
+    "name": "Phạm Văn Diêu",
+    "listings": 7,
+    "districts": [
+     "Biên Hòa"
+    ]
+   },
+   "điểu xiển": {
+    "name": "Điểu Xiển",
+    "listings": 4,
+    "districts": [
+     "Biên Hòa"
+    ]
+   }
+  },
+  "77": {
+   "trương công định": {
+    "name": "Trương Công Định",
+    "listings": 3,
+    "districts": [
+     "Vũng Tàu"
+    ]
+   },
+   "trần phú": {
+    "name": "Trần Phú",
+    "listings": 1,
+    "districts": [
+     "Vũng Tàu"
+    ]
+   }
+  },
+  "79": {
+   "1": {
+    "name": "1",
+    "listings": 2,
+    "districts": [
+     "Bình Tân",
+     "Thủ Đức"
+    ]
+   },
+   "3 2": {
+    "name": "3/2",
+    "listings": 4,
+    "districts": [
+     "10",
+     "11"
+    ]
+   },
+   "an dương vương": {
+    "name": "An Dương Vương",
+    "listings": 6,
+    "districts": [
+     "8",
+     "Bình Tân"
+    ]
+   },
+   "bà hạt": {
+    "name": "Bà Hạt",
+    "listings": 1,
+    "districts": [
+     "10"
+    ]
+   },
+   "bình thành": {
+    "name": "Bình Thành",
+    "listings": 6,
+    "districts": [
+     "Bình Tân"
+    ]
+   },
+   "bông sao": {
+    "name": "Bông Sao",
+    "listings": 3,
+    "districts": [
+     "8"
+    ]
+   },
+   "bùi viện": {
+    "name": "Bùi Viện",
+    "listings": 2,
+    "districts": [
+     "1"
+    ]
+   },
+   "bùi đình túy": {
+    "name": "Bùi Đình Túy",
+    "listings": 2,
+    "districts": [
+     "Bình Thạnh"
+    ]
+   },
+   "bưng ông thoàn": {
+    "name": "Bưng Ông Thoàn",
+    "listings": 2,
+    "districts": [
+     "9"
+    ]
+   },
+   "bạch đằng": {
+    "name": "Bạch Đằng",
+    "listings": 3,
+    "districts": [
+     "Bình Thạnh",
+     "Tân Bình"
+    ]
+   },
+   "bến bình đông": {
+    "name": "Bến Bình Đông",
+    "listings": 1,
+    "districts": [
+     "8"
+    ]
+   },
+   "bến phú định": {
+    "name": "Bến Phú Định",
+    "listings": 2,
+    "districts": [
+     "8"
+    ]
+   },
+   "bến vân đồn": {
+    "name": "Bến Vân Đồn",
+    "listings": 1,
+    "districts": [
+     "4"
+    ]
+   },
+   "bờ bao tân thắng": {
+    "name": "Bờ Bao Tân Thắng",
+    "listings": 1,
+    "districts": [
+     "Tân Phú"
+    ]
+   },
+   "cao thắng": {
+    "name": "Cao Thắng",
+    "listings": 2,
+    "districts": [
+     "10",
+     "3"
+    ]
+   },
+   "chiến lược": {
+    "name": "Chiến Lược",
+    "listings": 4,
+    "districts": [
+     "Bình Tân"
+    ]
+   },
+   "cách mạng tháng tám": {
+    "name": "Cách Mạng Tháng Tám",
+    "listings": 2,
+    "districts": [
+     "Tân Bình"
+    ]
+   },
+   "cộng hòa": {
+    "name": "Cộng Hòa",
+    "listings": 4,
+    "districts": [
+     "Bình Tân",
+     "Tân Bình"
+    ]
+   },
+   "dương quảng hàm": {
+    "name": "Dương Quảng Hàm",
+    "listings": 6,
+    "districts": [
+     "Gò Vấp"
+    ]
+   },
+   "eastmark city": {
+    "name": "Eastmark City",
+    "listings": 2,
+    "districts": [
+     "9"
+    ]
+   },
+   "eastmark city thủ đức": {
+    "name": "Eastmark City Thủ Đức",
+    "listings": 3,
+    "districts": [
+     "9"
+    ]
+   },
+   "hoàng hoa thám": {
+    "name": "Hoàng Hoa Thám",
+    "listings": 2,
+    "districts": [
+     "Tân Bình"
+    ]
+   },
+   "hoàng minh giám": {
+    "name": "Hoàng Minh Giám",
+    "listings": 1,
+    "districts": [
+     "Phú Nhuận"
+    ]
+   },
+   "huỳnh thị đồng": {
+    "name": "Huỳnh Thị Đồng",
+    "listings": 2,
+    "districts": [
+     "Nhà Bè"
+    ]
+   },
+   "huỳnh tấn phát": {
+    "name": "Huỳnh Tấn Phát",
+    "listings": 9,
+    "districts": [
+     "7",
+     "Nhà Bè"
+    ]
+   },
+   "hà huy giáp": {
+    "name": "Hà Huy Giáp",
+    "listings": 5,
+    "districts": [
+     "12"
+    ]
+   },
+   "hồ chí minh": {
+    "name": "Hồ Chí Minh",
+    "listings": 1,
+    "districts": [
+     "1"
+    ]
+   },
+   "hồ hảo hớn": {
+    "name": "Hồ Hảo Hớn",
+    "listings": 1,
+    "districts": [
+     "1"
+    ]
+   },
+   "hồng bàng": {
+    "name": "Hồng Bàng",
+    "listings": 7,
+    "districts": [
+     "5",
+     "6"
+    ]
+   },
+   "kha vạn cân": {
+    "name": "Kha Vạn Cân",
+    "listings": 2,
+    "districts": [
+     "Thủ Đức"
+    ]
+   },
+   "khuông việt": {
+    "name": "Khuông Việt",
+    "listings": 1,
+    "districts": [
+     "Tân Phú"
+    ]
+   },
+   "kênh lí": {
+    "name": "Kênh Lí",
+    "listings": 2,
+    "districts": [
+     "Củ Chi"
+    ]
+   },
+   "kênh tham lương": {
+    "name": "Kênh Tham Lương",
+    "listings": 2,
+    "districts": [
+     "12",
+     "Bình Tân"
+    ]
+   },
+   "liên phường": {
+    "name": "Liên Phường",
+    "listings": 2,
+    "districts": [
+     "9",
+     "Bình Thạnh"
+    ]
+   },
+   "lâm văn bền": {
+    "name": "Lâm Văn Bền",
+    "listings": 3,
+    "districts": [
+     "7"
+    ]
+   },
+   "lê lợi": {
+    "name": "Lê Lợi",
+    "listings": 2,
+    "districts": [
+     "1",
+     "Hóc Môn"
+    ]
+   },
+   "lê trọng tấn": {
+    "name": "Lê Trọng Tấn",
+    "listings": 2,
+    "districts": [
+     "Tân Phú"
+    ]
+   },
+   "lê văn quới": {
+    "name": "Lê Văn Quới",
+    "listings": 4,
+    "districts": [
+     "Bình Tân"
+    ]
+   },
+   "lê văn sỹ": {
+    "name": "Lê Văn Sỹ",
+    "listings": 2,
+    "districts": [
+     "3",
+     "Tân Bình"
+    ]
+   },
+   "lê văn thọ": {
+    "name": "Lê Văn Thọ",
+    "listings": 3,
+    "districts": [
+     "Gò Vấp"
+    ]
+   },
+   "lê đại hành": {
+    "name": "Lê Đại Hành",
+    "listings": 1,
+    "districts": [
+     "11"
+    ]
+   },
+   "lê đức thọ": {
+    "name": "Lê Đức Thọ",
+    "listings": 2,
+    "districts": [
+     "Gò Vấp"
+    ]
+   },
+   "lò lu": {
+    "name": "Lò Lu",
+    "listings": 2,
+    "districts": [
+     "9"
+    ]
+   },
+   "lý chính thắng": {
+    "name": "Lý Chính Thắng",
+    "listings": 1,
+    "districts": [
+     "3"
+    ]
+   },
+   "lý thái tổ": {
+    "name": "Lý Thái Tổ",
+    "listings": 2,
+    "districts": [
+     "10"
+    ]
+   },
+   "lý thánh tông": {
+    "name": "Lý Thánh Tông",
+    "listings": 1,
+    "districts": [
+     "Tân Phú"
+    ]
+   },
+   "lũy bán bích": {
+    "name": "Lũy Bán Bích",
+    "listings": 2,
+    "districts": [
+     "Tân Phú"
+    ]
+   },
+   "lương định của": {
+    "name": "Lương Định Của",
+    "listings": 4,
+    "districts": [
+     "2"
+    ]
+   },
+   "lạc long quân": {
+    "name": "Lạc Long Quân",
+    "listings": 4,
+    "districts": [
+     "11",
+     "Tân Bình"
+    ]
+   },
+   "mai chí thọ": {
+    "name": "Mai Chí Thọ",
+    "listings": 13,
+    "districts": [
+     "2"
+    ]
+   },
+   "man thiện": {
+    "name": "Man Thiện",
+    "listings": 1,
+    "districts": [
+     "9"
+    ]
+   },
+   "nam kỳ khởi nghĩa": {
+    "name": "Nam Kỳ Khởi Nghĩa",
+    "listings": 3,
+    "districts": [
+     "3"
+    ]
+   },
+   "nguyễn cửu phú": {
+    "name": "Nguyễn Cửu Phú",
+    "listings": 2,
+    "districts": [
+     "Bình Chánh",
+     "Bình Tân"
+    ]
+   },
+   "nguyễn duy trinh": {
+    "name": "Nguyễn Duy Trinh",
+    "listings": 2,
+    "districts": [
+     "9"
+    ]
+   },
+   "nguyễn hồng đào": {
+    "name": "Nguyễn Hồng Đào",
+    "listings": 7,
+    "districts": [
+     "Tân Bình"
+    ]
+   },
+   "nguyễn hữu cảnh": {
+    "name": "Nguyễn Hữu Cảnh",
+    "listings": 2,
+    "districts": [
+     "Bình Thạnh"
+    ]
+   },
+   "nguyễn hữu thọ": {
+    "name": "Nguyễn Hữu Thọ",
+    "listings": 73,
+    "districts": [
+     "7",
+     "Nhà Bè"
+    ]
+   },
+   "nguyễn hữu trí": {
+    "name": "Nguyễn Hữu Trí",
+    "listings": 2,
+    "districts": [
+     "Bình Chánh"
+    ]
+   },
+   "nguyễn lương bằng": {
+    "name": "Nguyễn Lương Bằng",
+    "listings": 7,
+    "districts": [
+     "7"
+    ]
+   },
+   "nguyễn thái bình": {
+    "name": "Nguyễn Thái Bình",
+    "listings": 4,
+    "districts": [
+     "Tân Bình"
+    ]
+   },
+   "nguyễn tri phương": {
+    "name": "Nguyễn Tri Phương",
+    "listings": 1,
+    "districts": [
+     "5"
+    ]
+   },
+   "nguyễn trãi": {
+    "name": "Nguyễn Trãi",
+    "listings": 3,
+    "districts": [
+     "1"
+    ]
+   },
+   "nguyễn văn bứa": {
+    "name": "Nguyễn Văn Bứa",
+    "listings": 4,
+    "districts": [
+     "Hóc Môn"
+    ]
+   },
+   "nguyễn văn hưởng": {
+    "name": "Nguyễn Văn Hưởng",
+    "listings": 1,
+    "districts": [
+     "2"
+    ]
+   },
+   "nguyễn văn linh": {
+    "name": "Nguyễn Văn Linh",
+    "listings": 29,
+    "districts": [
+     "7",
+     "Bình Chánh"
+    ]
+   },
+   "nguyễn văn quá": {
+    "name": "Nguyễn Văn Quá",
+    "listings": 3,
+    "districts": [
+     "12"
+    ]
+   },
+   "nguyễn văn quỳ": {
+    "name": "Nguyễn Văn Quỳ",
+    "listings": 2,
+    "districts": [
+     "7"
+    ]
+   },
+   "nguyễn văn trỗi": {
+    "name": "Nguyễn Văn Trỗi",
+    "listings": 2,
+    "districts": [
+     "Phú Nhuận"
+    ]
+   },
+   "nguyễn xiển": {
+    "name": "Nguyễn Xiển",
+    "listings": 2,
+    "districts": [
+     "9",
+     "Thủ Đức"
+    ]
+   },
+   "nguyễn xí": {
+    "name": "Nguyễn Xí",
+    "listings": 2,
+    "districts": [
+     "Bình Thạnh"
+    ]
+   },
+   "nguyễn đình chiểu": {
+    "name": "Nguyễn Đình Chiểu",
+    "listings": 1,
+    "districts": [
+     "1"
+    ]
+   },
+   "nguyễn đức cảnh": {
+    "name": "Nguyễn Đức Cảnh",
+    "listings": 3,
+    "districts": [
+     "7"
+    ]
+   },
+   "ngô chí quốc": {
+    "name": "Ngô Chí Quốc",
+    "listings": 2,
+    "districts": [
+     "Thủ Đức"
+    ]
+   },
+   "ngô gia tự": {
+    "name": "Ngô Gia Tự",
+    "listings": 1,
+    "districts": [
+     "10"
+    ]
+   },
+   "phan anh": {
+    "name": "Phan Anh",
+    "listings": 2,
+    "districts": [
+     "Bình Tân"
+    ]
+   },
+   "phan huy ích": {
+    "name": "Phan Huy Ích",
+    "listings": 12,
+    "districts": [
+     "Gò Vấp",
+     "Tân Bình"
+    ]
+   },
+   "phan văn hớn": {
+    "name": "Phan Văn Hớn",
+    "listings": 2,
+    "districts": [
+     "Hóc Môn",
+     "Tân Phú"
+    ]
+   },
+   "phan văn trị": {
+    "name": "Phan Văn Trị",
+    "listings": 3,
+    "districts": [
+     "Bình Thạnh"
+    ]
+   },
+   "phan văn đáng": {
+    "name": "Phan Văn Đáng",
+    "listings": 1,
+    "districts": [
+     "2"
+    ]
+   },
+   "phú thuận": {
+    "name": "Phú Thuận",
+    "listings": 3,
+    "districts": [
+     "7",
+     "Củ Chi"
+    ]
+   },
+   "phú thọ hòa": {
+    "name": "Phú Thọ Hòa",
+    "listings": 4,
+    "districts": [
+     "Tân Phú"
+    ]
+   },
+   "phú định": {
+    "name": "Phú Định",
+    "listings": 2,
+    "districts": [
+     "8"
+    ]
+   },
+   "phước thiện": {
+    "name": "Phước Thiện",
+    "listings": 1,
+    "districts": [
+     "Thủ Đức"
+    ]
+   },
+   "phạm hùng": {
+    "name": "Phạm Hùng",
+    "listings": 3,
+    "districts": [
+     "8",
+     "Bình Chánh"
+    ]
+   },
+   "phạm hữu lầu": {
+    "name": "Phạm Hữu Lầu",
+    "listings": 2,
+    "districts": [
+     "7"
+    ]
+   },
+   "phạm thế hiển": {
+    "name": "Phạm Thế Hiển",
+    "listings": 1,
+    "districts": [
+     "8"
+    ]
+   },
+   "phạm văn chiêu": {
+    "name": "Phạm Văn Chiêu",
+    "listings": 2,
+    "districts": [
+     "Gò Vấp"
+    ]
+   },
+   "phạm văn nghị": {
+    "name": "Phạm Văn Nghị",
+    "listings": 12,
+    "districts": [
+     "7"
+    ]
+   },
+   "quang trung": {
+    "name": "Quang Trung",
+    "listings": 2,
+    "districts": [
+     "Gò Vấp"
+    ]
+   },
+   "song hành": {
+    "name": "Song Hành",
+    "listings": 3,
+    "districts": [
+     "2"
+    ]
+   },
+   "sư vạn hạnh": {
+    "name": "Sư Vạn Hạnh",
+    "listings": 2,
+    "districts": [
+     "10",
+     "5"
+    ]
+   },
+   "số 1": {
+    "name": "Số 1",
+    "listings": 3,
+    "districts": [
+     "Bình Chánh"
+    ]
+   },
+   "số 104": {
+    "name": "Số 104",
+    "listings": 3,
+    "districts": [
+     "2"
+    ]
+   },
+   "thanh niên": {
+    "name": "Thanh Niên",
+    "listings": 1,
+    "districts": [
+     "Hóc Môn"
+    ]
+   },
+   "thành thái": {
+    "name": "Thành Thái",
+    "listings": 3,
+    "districts": [
+     "10",
+     "12"
+    ]
+   },
+   "thái thị giữ": {
+    "name": "Thái Thị Giữ",
+    "listings": 3,
+    "districts": [
+     "Hóc Môn",
+     "Tân Phú"
+    ]
+   },
+   "thạnh xuân 25": {
+    "name": "Thạnh Xuân 25",
+    "listings": 1,
+    "districts": [
+     "12"
+    ]
+   },
+   "thống nhất": {
+    "name": "Thống Nhất",
+    "listings": 3,
+    "districts": [
+     "Gò Vấp",
+     "Tân Phú"
+    ]
+   },
+   "trương phước phan": {
+    "name": "Trương Phước Phan",
+    "listings": 1,
+    "districts": [
+     "Bình Tân"
+    ]
+   },
+   "trương đình hội": {
+    "name": "Trương Đình Hội",
+    "listings": 3,
+    "districts": [
+     "3",
+     "8"
+    ]
+   },
+   "trường chinh": {
+    "name": "Trường Chinh",
+    "listings": 5,
+    "districts": [
+     "12",
+     "Tân Bình",
+     "Tân Phú"
+    ]
+   },
+   "trường lưu": {
+    "name": "Trường Lưu",
+    "listings": 5,
+    "districts": [
+     "9"
+    ]
+   },
+   "trần hưng đạo": {
+    "name": "Trần Hưng Đạo",
+    "listings": 2,
+    "districts": [
+     "1",
+     "Tân Phú"
+    ]
+   },
+   "trần quang khải": {
+    "name": "Trần Quang Khải",
+    "listings": 1,
+    "districts": [
+     "1"
+    ]
+   },
+   "trần thị trọng": {
+    "name": "Trần Thị Trọng",
+    "listings": 2,
+    "districts": [
+     "Tân Bình"
+    ]
+   },
+   "trần trọng cung": {
+    "name": "Trần Trọng Cung",
+    "listings": 3,
+    "districts": [
+     "7"
+    ]
+   },
+   "trần xuân soạn": {
+    "name": "Trần Xuân Soạn",
+    "listings": 3,
+    "districts": [
+     "7"
+    ]
+   },
+   "trịnh đình thảo": {
+    "name": "Trịnh Đình Thảo",
+    "listings": 1,
+    "districts": [
+     "Tân Phú"
+    ]
+   },
+   "trịnh đình trọng": {
+    "name": "Trịnh Đình Trọng",
+    "listings": 1,
+    "districts": [
+     "Tân Phú"
+    ]
+   },
+   "tân cảng": {
+    "name": "Tân Cảng",
+    "listings": 1,
+    "districts": [
+     "Bình Thạnh"
+    ]
+   },
+   "tân hòa đông": {
+    "name": "Tân Hòa Đông",
+    "listings": 1,
+    "districts": [
+     "6"
+    ]
+   },
+   "tân kỳ tân quý": {
+    "name": "Tân Kỳ Tân Quý",
+    "listings": 5,
+    "districts": [
+     "Bình Tân",
+     "Tân Phú"
+    ]
+   },
+   "tân sơn": {
+    "name": "Tân Sơn",
+    "listings": 2,
+    "districts": [
+     "Gò Vấp",
+     "Tân Bình"
+    ]
+   },
+   "tân thới nhất": {
+    "name": "Tân Thới Nhất",
+    "listings": 1,
+    "districts": [
+     "12"
+    ]
+   },
+   "tân trào": {
+    "name": "Tân Trào",
+    "listings": 1,
+    "districts": [
+     "7"
+    ]
+   },
+   "tô ngọc vân": {
+    "name": "Tô Ngọc Vân",
+    "listings": 3,
+    "districts": [
+     "Thủ Đức"
+    ]
+   },
+   "tạ quang bửu": {
+    "name": "Tạ Quang Bửu",
+    "listings": 5,
+    "districts": [
+     "8"
+    ]
+   },
+   "tản đà": {
+    "name": "Tản Đà",
+    "listings": 3,
+    "districts": [
+     "5"
+    ]
+   },
+   "ung văn khiêm": {
+    "name": "Ung Văn Khiêm",
+    "listings": 2,
+    "districts": [
+     "Bình Thạnh"
+    ]
+   },
+   "vinhomes saigon park": {
+    "name": "Vinhomes Saigon Park",
+    "listings": 2,
+    "districts": [
+     "Hóc Môn"
+    ]
+   },
+   "vành đai 2": {
+    "name": "Vành Đai 2",
+    "listings": 1,
+    "districts": [
+     "Thủ Đức"
+    ]
+   },
+   "võ chí công": {
+    "name": "Võ Chí Công",
+    "listings": 3,
+    "districts": [
+     "2",
+     "9"
+    ]
+   },
+   "võ thị thừa": {
+    "name": "Võ Thị Thừa",
+    "listings": 3,
+    "districts": [
+     "12"
+    ]
+   },
+   "võ văn kiệt": {
+    "name": "Võ Văn Kiệt",
+    "listings": 4,
+    "districts": [
+     "1",
+     "6",
+     "Bình Tân"
+    ]
+   },
+   "vườn lài": {
+    "name": "Vườn Lài",
+    "listings": 2,
+    "districts": [
+     "12"
+    ]
+   },
+   "xô viết nghệ tĩnh": {
+    "name": "Xô Viết Nghệ Tĩnh",
+    "listings": 2,
+    "districts": [
+     "Bình Thạnh"
+    ]
+   },
+   "ánh sáng": {
+    "name": "Ánh Sáng",
+    "listings": 2,
+    "districts": [
+     "Cần Giờ",
+     "Hóc Môn"
+    ]
+   },
+   "âu cơ": {
+    "name": "Âu Cơ",
+    "listings": 4,
+    "districts": [
+     "Tân Phú"
+    ]
+   },
+   "đoàn văn bơ": {
+    "name": "Đoàn Văn Bơ",
+    "listings": 3,
+    "districts": [
+     "4"
+    ]
+   },
+   "đào trí": {
+    "name": "Đào Trí",
+    "listings": 4,
+    "districts": [
+     "7"
+    ]
+   },
+   "đông thủ đức chủ": {
+    "name": "Đông Thủ Đức Chủ",
+    "listings": 2,
+    "districts": [
+     "Thủ Đức"
+    ]
+   },
+   "đặng công bỉnh": {
+    "name": "Đặng Công Bỉnh",
+    "listings": 2,
+    "districts": [
+     "Hóc Môn"
+    ]
+   },
+   "đặng thúc vịnh": {
+    "name": "Đặng Thúc Vịnh",
+    "listings": 3,
+    "districts": [
+     "Hóc Môn"
+    ]
+   },
+   "đồng văn cống": {
+    "name": "Đồng Văn Cống",
+    "listings": 2,
+    "districts": [
+     "2"
+    ]
+   },
+   "đỗ xuân hợp": {
+    "name": "Đỗ Xuân Hợp",
+    "listings": 7,
+    "districts": [
+     "9"
+    ]
+   }
+  },
+  "80": {
+   "830": {
+    "name": "830",
+    "listings": 1,
+    "districts": [
+     "Bến Lức"
+    ]
+   },
+   "833": {
+    "name": "833",
+    "listings": 1,
+    "districts": [
+     "Thủ Thừa"
+    ]
+   },
+   "mỹ hạnh": {
+    "name": "Mỹ Hạnh",
+    "listings": 4,
+    "districts": [
+     "Đức Hòa"
+    ]
+   },
+   "nguyễn trung trực": {
+    "name": "Nguyễn Trung Trực",
+    "listings": 3,
+    "districts": [
+     "Bến Lức",
+     "Cần Đước"
+    ]
+   },
+   "tl 10": {
+    "name": "TL 10",
+    "listings": 6,
+    "districts": [
+     "Đức Hòa"
+    ]
+   }
+  },
+  "92": {
+   "tạ thị phi": {
+    "name": "Tạ Thị Phi",
+    "listings": 2,
+    "districts": [
+     "Bình Thủy"
+    ]
+   }
+  }
+ }
+}

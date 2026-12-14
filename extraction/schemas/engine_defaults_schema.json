@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Default policy for new rule modules",
+  "type": "object",
+  "required": [
+    "policy",
+    "learning"
+  ],
+  "properties": {
+    "policy": {
+      "type": "object",
+      "required": [
+        "priority",
+        "ignore_case",
+        "selection",
+        "on_overlap",
+        "context"
+      ],
+      "properties": {
+        "priority": {
+          "type": "integer"
+        },
+        "ignore_case": {
+          "type": "boolean"
+        },
+        "selection": {
+          "enum": [
+            "first",
+            "last"
+          ]
+        },
+        "on_overlap": {
+          "enum": [
+            "skip",
+            "allow"
+          ]
+        },
+        "context": {
+          "type": "object",
+          "required": [
+            "before_chars",
+            "delimiters",
+            "require_any",
+            "exclude_any"
+          ],
+          "properties": {
+            "before_chars": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "delimiters": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "require_any": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "exclude_any": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "learning": {
+      "type": "object",
+      "required": [
+        "value_patterns",
+        "separator_regex",
+        "keyword_space_regex"
+      ],
+      "properties": {
+        "value_patterns": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "separator_regex": {
+          "type": "string"
+        },
+        "keyword_space_regex": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

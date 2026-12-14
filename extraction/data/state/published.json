@@ -1,0 +1,11 @@
+{
+  "run_id": "old_and_new",
+  "published": "2026-11-24T16:02:11",
+  "code": "b057ddcecd03731593cb4d722e1607b7790e1f6715bf08c65bed3160e3cffbf5",
+  "streets": "ced6dcfd51f6ed2090fbcf8cda06e3ea2bb527747d9248abbc9f78167fa35944",
+  "inputs": {
+    "crawl_20261124_150635.json": "9b59ff547414506d1ad66a8a76dd310a03c44c9a783f0fa6272db92dbc9dfad4",
+    "data_01.json": "a2a9d5a915fdefcb8cba4948a58ebcdd6c3288bbd5916d60cf57c1d496a3eae3"
+  },
+  "check": "passed"
+}

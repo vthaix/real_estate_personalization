@@ -1,0 +1,23 @@
+{
+  "crawl": {
+    "command": ["/Users/vthai/venvs/venv/bin/scrapy", "crawl", "realestate"],
+    "directory": "../crawler",
+    "timeout_minutes": 360
+  },
+  "mongo": {
+    "mongoexport": "mongoexport",
+    "uri": "mongodb://127.0.0.1:27017",
+    "database": "RealEasteDB",
+    "collection": "text2"
+  },
+  "gates": {
+    "min_coverage": {"province": 0.95, "district": 0.90, "ward": 0.80},
+    "max_coverage_drop": 0.02,
+    "max_precision_drop": 0.03,
+    "min_records_for_coverage": 50
+  },
+  "warnings": {
+    "max_unstructured_address_share": 0.20
+  },
+  "sample_size": 200
+}

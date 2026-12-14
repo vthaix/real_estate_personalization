@@ -1,0 +1,7 @@
+{
+  "version": "residual-v1",
+  "separators": ",;!?\n",
+  "max_segment_chars": 240,
+  "context_chars": 60,
+  "number_regex": "\\d+(?:[.,]\\d+)?"
+}

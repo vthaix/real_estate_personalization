@@ -1,0 +1,1341 @@
+{
+  "run_id": "20261124_150635",
+  "steps": [
+    "export",
+    "streets",
+    "extract",
+    "gates"
+  ],
+  "batches": {
+    "crawl_20261124_150635.json": {
+      "records": 812,
+      "coverage": {
+        "alley": 0.0259,
+        "area": 0.9631,
+        "bathroom": 0.6121,
+        "bedroom": 0.6724,
+        "deposit": 0.0025,
+        "direction": 0.1576,
+        "district": 1.0,
+        "district_code": 1.0,
+        "floor_count": 0.6872,
+        "frontage_width": 0.2956,
+        "house_number": 0.0197,
+        "house_type": 0.9926,
+        "legal_status": 0.5493,
+        "new_province": 0.0099,
+        "new_ward": 0.0099,
+        "price": 0.9483,
+        "property_position": 0.1502,
+        "province": 1.0,
+        "province_code": 1.0,
+        "road_width": 0.1367,
+        "street": 0.3608,
+        "ward": 0.9914,
+        "ward_code": 0.9914
+      },
+      "previous_coverage": {},
+      "address_sources": {
+        "radanhadat.vn": {
+          "address_old_line": 9
+        },
+        "bds.com.vn": {
+          "address_breadcrumb": 803
+        }
+      },
+      "address_warnings": {
+        "ADDRESS_CONFLICT": 16,
+        "ADDRESS_UNMATCHED": 2
+      },
+      "unmatched_units": [
+        [
+          "Long Bình",
+          1
+        ],
+        [
+          "Trừ Văn Thố",
+          1
+        ]
+      ]
+    },
+    "data_01.json": {
+      "records": 4604,
+      "coverage": {
+        "alley": 0.0252,
+        "area": 0.9364,
+        "bathroom": 0.6229,
+        "bedroom": 0.6633,
+        "deposit": 0.003,
+        "direction": 0.124,
+        "district": 0.9998,
+        "district_code": 0.9998,
+        "floor_count": 0.599,
+        "frontage_width": 0.2502,
+        "house_number": 0.0421,
+        "house_type": 0.9268,
+        "legal_status": 0.6017,
+        "new_province": 0.1279,
+        "new_ward": 0.1279,
+        "price": 0.9222,
+        "property_position": 0.1444,
+        "province": 1.0,
+        "province_code": 1.0,
+        "road_width": 0.131,
+        "street": 0.3942,
+        "ward": 0.9718,
+        "ward_code": 0.9718
+      },
+      "previous_coverage": {
+        "alley": 0.0252,
+        "area": 0.9364,
+        "bathroom": 0.6229,
+        "bedroom": 0.6633,
+        "deposit": 0.003,
+        "direction": 0.124,
+        "district": 0.9998,
+        "district_code": 0.9998,
+        "floor_count": 0.599,
+        "frontage_width": 0.2502,
+        "house_number": 0.0421,
+        "house_type": 0.9268,
+        "legal_status": 0.6017,
+        "new_province": 0.1279,
+        "new_ward": 0.1279,
+        "price": 0.9222,
+        "property_position": 0.1444,
+        "province": 1.0,
+        "province_code": 1.0,
+        "road_width": 0.131,
+        "street": 0.3886,
+        "ward": 0.9718,
+        "ward_code": 0.9718
+      },
+      "address_sources": {
+        "bds.com.vn": {
+          "address_breadcrumb": 3992
+        },
+        "radanhadat.vn": {
+          "address_old_line": 611,
+          "address_free_text": 1
+        }
+      },
+      "address_warnings": {
+        "ADDRESS_UNMATCHED": 14,
+        "ADDRESS_CONFLICT": 76
+      },
+      "unmatched_units": [
+        [
+          "Trừ Văn Thố",
+          6
+        ],
+        [
+          "Phường Phổ Yên",
+          1
+        ],
+        [
+          "Lai Uyên",
+          1
+        ],
+        [
+          "Hồ Chí Minh",
+          1
+        ],
+        [
+          "Tân Lập",
+          1
+        ],
+        [
+          "Phước Tân",
+          1
+        ],
+        [
+          "Phường Chương Dương Độ",
+          1
+        ],
+        [
+          "Tân Mỹ",
+          1
+        ],
+        [
+          "Tuyên Thạnh",
+          1
+        ]
+      ]
+    }
+  },
+  "failures": [],
+  "warnings": [],
+  "new_batch": "crawl_20261124_150635.json",
+  "evaluation": {
+    "labelled": 200,
+    "labelers": {
+      "ai-claude": 200
+    },
+    "fields": {
+      "province": {
+        "n": 200,
+        "counts": {
+          "tp": 199,
+          "wrong": 1
+        },
+        "sample": {
+          "precision": 0.995,
+          "recall": 0.995,
+          "accuracy": 0.995
+        },
+        "weighted": {
+          "precision": 0.9995,
+          "recall": 0.9995,
+          "accuracy": 0.9995
+        },
+        "interval": {
+          "precision": [
+            0.9986,
+            1.0
+          ],
+          "recall": [
+            0.9986,
+            1.0
+          ]
+        },
+        "errors": [
+          {
+            "id": "6aa909130324a1386ac65cea",
+            "kind": "wrong",
+            "true": "Hải Phòng",
+            "predicted": "Hà Nội"
+          }
+        ]
+      },
+      "district": {
+        "n": 198,
+        "counts": {
+          "tp": 185,
+          "wrong": 13
+        },
+        "sample": {
+          "precision": 0.9343,
+          "recall": 0.9343,
+          "accuracy": 0.9343
+        },
+        "weighted": {
+          "precision": 0.9804,
+          "recall": 0.9804,
+          "accuracy": 0.9804
+        },
+        "interval": {
+          "precision": [
+            0.958,
+            0.9961
+          ],
+          "recall": [
+            0.958,
+            0.9961
+          ]
+        },
+        "errors": [
+          {
+            "id": "6aa90d810324a1386ac6604c",
+            "kind": "wrong",
+            "true": "6",
+            "predicted": "Bình Tân"
+          },
+          {
+            "id": "6aa8eea20324a1386ac6521d",
+            "kind": "wrong",
+            "true": "Bàu Bàng",
+            "predicted": "Bến Cát"
+          },
+          {
+            "id": "6aa909130324a1386ac65cea",
+            "kind": "wrong",
+            "true": "Hồng Bàng",
+            "predicted": "Hoàn Kiếm"
+          },
+          {
+            "id": "6aa90d5a0324a1386ac6602d",
+            "kind": "wrong",
+            "true": "7",
+            "predicted": "Nhà Bè"
+          },
+          {
+            "id": "6aa90b7b0324a1386ac65ebd",
+            "kind": "wrong",
+            "true": "11",
+            "predicted": "12"
+          },
+          {
+            "id": "6aa901f60324a1386ac65723",
+            "kind": "wrong",
+            "true": "Gò Vấp",
+            "predicted": "12"
+          },
+          {
+            "id": "6aa8f48d0324a1386ac65274",
+            "kind": "wrong",
+            "true": "Gò Vấp",
+            "predicted": "Phú Nhuận"
+          },
+          {
+            "id": "6aa906f70324a1386ac65b41",
+            "kind": "wrong",
+            "true": "Biên Hòa",
+            "predicted": "Long Thành"
+          },
+          {
+            "id": "6aa901f70324a1386ac65726",
+            "kind": "wrong",
+            "true": "Tân Uyên",
+            "predicted": "Dĩ An"
+          },
+          {
+            "id": "6aa8ede00324a1386ac65178",
+            "kind": "wrong",
+            "true": "Bàu Bàng",
+            "predicted": "Bến Cát"
+          },
+          {
+            "id": "6aa90dc00324a1386ac66081",
+            "kind": "wrong",
+            "true": "Quốc Oai",
+            "predicted": "Thạch Thất"
+          },
+          {
+            "id": "6aa90e9d0324a1386ac66123",
+            "kind": "wrong",
+            "true": "Bàu Bàng",
+            "predicted": "Bến Cát"
+          },
+          {
+            "id": "6aa8ffa70324a1386ac65444",
+            "kind": "wrong",
+            "true": "Thuận An",
+            "predicted": "Dĩ An"
+          }
+        ]
+      },
+      "ward": {
+        "n": 193,
+        "counts": {
+          "tp": 164,
+          "wrong": 20,
+          "fn": 7,
+          "tn": 2
+        },
+        "sample": {
+          "precision": 0.8913,
+          "recall": 0.8586,
+          "accuracy": 0.8601
+        },
+        "weighted": {
+          "precision": 0.9619,
+          "recall": 0.9389,
+          "accuracy": 0.939
+        },
+        "interval": {
+          "precision": [
+            0.931,
+            0.9857
+          ],
+          "recall": [
+            0.8942,
+            0.9734
+          ]
+        },
+        "errors": [
+          {
+            "id": "6aa90d810324a1386ac6604c",
+            "kind": "wrong",
+            "true": "?",
+            "predicted": "An Lạc"
+          },
+          {
+            "id": "6aa8ffa30324a1386ac6543f",
+            "kind": "wrong",
+            "true": "Lưu Phương",
+            "predicted": "Phát Diệm"
+          },
+          {
+            "id": "6aa8eea20324a1386ac6521d",
+            "kind": "fn",
+            "true": "Trừ Văn Thố",
+            "predicted": null
+          },
+          {
+            "id": "6aa90f630324a1386ac661c5",
+            "kind": "wrong",
+            "true": "An Hòa",
+            "predicted": "Long Bình Tân"
+          },
+          {
+            "id": "6aa90d5a0324a1386ac6602d",
+            "kind": "wrong",
+            "true": "Bình Thuận",
+            "predicted": "Nhà Bè"
+          },
+          {
+            "id": "6aa9016d0324a1386ac6567c",
+            "kind": "wrong",
+            "true": "Vạn Mỹ",
+            "predicted": "Máy Chai"
+          },
+          {
+            "id": "6aa90bd20324a1386ac65f03",
+            "kind": "fn",
+            "true": "Phúc Đồng",
+            "predicted": null
+          },
+          {
+            "id": "6aa90b7b0324a1386ac65ebd",
+            "kind": "wrong",
+            "true": "?",
+            "predicted": "Thạnh Lộc"
+          },
+          {
+            "id": "6aa90c8a0324a1386ac65f97",
+            "kind": "wrong",
+            "true": "Phú Hữu",
+            "predicted": "Long Trường"
+          },
+          {
+            "id": "6aa90cff0324a1386ac65fe3",
+            "kind": "wrong",
+            "true": "Xuân Thới Thượng",
+            "predicted": "Bà Điểm"
+          },
+          {
+            "id": "6aa90af20324a1386ac65e5f",
+            "kind": "wrong",
+            "true": "10",
+            "predicted": "4"
+          },
+          {
+            "id": "6aa901f60324a1386ac65723",
+            "kind": "wrong",
+            "true": "?",
+            "predicted": "Đông Hưng Thuận"
+          },
+          {
+            "id": "6aa8ffc10324a1386ac65462",
+            "kind": "wrong",
+            "true": "Hồng Hải",
+            "predicted": "Hồng Hà"
+          },
+          {
+            "id": "6aa8f48d0324a1386ac65274",
+            "kind": "wrong",
+            "true": "13",
+            "predicted": "11"
+          },
+          {
+            "id": "6aa906f70324a1386ac65b41",
+            "kind": "fn",
+            "true": "Phước Tân",
+            "predicted": null
+          },
+          {
+            "id": "6aa90a890324a1386ac65e09",
+            "kind": "wrong",
+            "true": "Phước Tân",
+            "predicted": "Long Bình Tân"
+          },
+          {
+            "id": "6aa90f290324a1386ac66196",
+            "kind": "wrong",
+            "true": "Phú Trung",
+            "predicted": "Hòa Thạnh"
+          },
+          {
+            "id": "6aa901f70324a1386ac65726",
+            "kind": "wrong",
+            "true": "?",
+            "predicted": "Đông Hòa"
+          },
+          {
+            "id": "6aa90eed0324a1386ac66163",
+            "kind": "fn",
+            "true": "Tân Kim",
+            "predicted": null
+          },
+          {
+            "id": "6aa902ea0324a1386ac6581f",
+            "kind": "wrong",
+            "true": "Tân Bình",
+            "predicted": "Lê Thanh Nghị"
+          },
+          {
+            "id": "6aa8ede00324a1386ac65178",
+            "kind": "fn",
+            "true": "Trừ Văn Thố",
+            "predicted": null
+          },
+          {
+            "id": "6aa90dc00324a1386ac66081",
+            "kind": "fn",
+            "true": "Phú Cát",
+            "predicted": null
+          },
+          {
+            "id": "6aa90a8c0324a1386ac65e0c",
+            "kind": "wrong",
+            "true": "Long Bình",
+            "predicted": "Bình Thọ"
+          },
+          {
+            "id": "6aa9004a0324a1386ac65502",
+            "kind": "wrong",
+            "true": "Đức Lập Hạ",
+            "predicted": "An Ninh Đông"
+          },
+          {
+            "id": "6aa905900324a1386ac65a2e",
+            "kind": "wrong",
+            "true": "Tam Bình",
+            "predicted": "Bình Chiểu"
+          },
+          {
+            "id": "6aa90e9d0324a1386ac66123",
+            "kind": "fn",
+            "true": "Trừ Văn Thố",
+            "predicted": null
+          },
+          {
+            "id": "6aa90a340324a1386ac65dc2",
+            "kind": "wrong",
+            "true": "Đại Đình",
+            "predicted": "Tam Quan"
+          }
+        ]
+      },
+      "street": {
+        "n": 190,
+        "counts": {
+          "tn": 96,
+          "fn": 21,
+          "tp": 73
+        },
+        "sample": {
+          "precision": 1.0,
+          "recall": 0.7766,
+          "accuracy": 0.8895
+        },
+        "weighted": {
+          "precision": 1.0,
+          "recall": 0.7479,
+          "accuracy": 0.8714
+        },
+        "interval": {
+          "precision": [
+            1.0,
+            1.0
+          ],
+          "recall": [
+            0.6451,
+            0.8473
+          ]
+        },
+        "errors": [
+          {
+            "id": "6aa9011b0324a1386ac65603",
+            "kind": "fn",
+            "true": "Lê Quý Đôn",
+            "predicted": null
+          },
+          {
+            "id": "6aa8ffa30324a1386ac6543f",
+            "kind": "fn",
+            "true": "QL 10",
+            "predicted": null
+          },
+          {
+            "id": "6aa900d30324a1386ac655a9",
+            "kind": "fn",
+            "true": "Tam Trinh",
+            "predicted": null
+          },
+          {
+            "id": "6aa909810324a1386ac65d2f",
+            "kind": "fn",
+            "true": "Lê Thị Bạch Cát",
+            "predicted": null
+          },
+          {
+            "id": "6aa90b7b0324a1386ac65ebd",
+            "kind": "fn",
+            "true": "Lạc Long Quân",
+            "predicted": null
+          },
+          {
+            "id": "6aa8f4b70324a1386ac652b2",
+            "kind": "fn",
+            "true": "QL 37",
+            "predicted": null
+          },
+          {
+            "id": "6aa907cc0324a1386ac65bde",
+            "kind": "fn",
+            "true": "Nguyễn Văn Linh|Nguyễn Hữu Thọ",
+            "predicted": null
+          },
+          {
+            "id": "6aa9083c0324a1386ac65c3b",
+            "kind": "fn",
+            "true": "Nguyễn Văn Linh|Nguyễn Hữu Thọ",
+            "predicted": null
+          },
+          {
+            "id": "6aa910080324a1386ac6624a",
+            "kind": "fn",
+            "true": "Huỳnh Tấn Phát",
+            "predicted": null
+          },
+          {
+            "id": "6aa90e4b0324a1386ac660f4",
+            "kind": "fn",
+            "true": "Nguyễn Du",
+            "predicted": null
+          },
+          {
+            "id": "6aa908d60324a1386ac65cb9",
+            "kind": "fn",
+            "true": "Cách Mạng Tháng Tám|CMT8",
+            "predicted": null
+          },
+          {
+            "id": "6aa9033a0324a1386ac6585f",
+            "kind": "fn",
+            "true": "Nguyễn Đăng Sở",
+            "predicted": null
+          },
+          {
+            "id": "6aa90eed0324a1386ac66163",
+            "kind": "fn",
+            "true": "QL 50",
+            "predicted": null
+          },
+          {
+            "id": "6aa9015f0324a1386ac65668",
+            "kind": "fn",
+            "true": "ĐH 507",
+            "predicted": null
+          },
+          {
+            "id": "6aa904020324a1386ac658fe",
+            "kind": "fn",
+            "true": "Nguyễn Lương Bằng",
+            "predicted": null
+          },
+          {
+            "id": "6aa90da70324a1386ac6606c",
+            "kind": "fn",
+            "true": "30/4|HL 30/4",
+            "predicted": null
+          },
+          {
+            "id": "6aa90d510324a1386ac66025",
+            "kind": "fn",
+            "true": "Huỳnh Tấn Phát",
+            "predicted": null
+          },
+          {
+            "id": "6aa8f50c0324a1386ac65325",
+            "kind": "fn",
+            "true": "Bà Huyện Thanh Quan",
+            "predicted": null
+          },
+          {
+            "id": "6aa909a80324a1386ac65d4e",
+            "kind": "fn",
+            "true": "Ngô Quyền",
+            "predicted": null
+          },
+          {
+            "id": "6aa8ffed0324a1386ac6549a",
+            "kind": "fn",
+            "true": "Hồ Sen",
+            "predicted": null
+          },
+          {
+            "id": "6aa9068a0324a1386ac65ae9",
+            "kind": "fn",
+            "true": "Tạ Quang Bửu",
+            "predicted": null
+          }
+        ]
+      },
+      "house_number": {
+        "n": 199,
+        "counts": {
+          "tn": 184,
+          "tp": 11,
+          "fn": 4
+        },
+        "sample": {
+          "precision": 1.0,
+          "recall": 0.7333,
+          "accuracy": 0.9799
+        },
+        "weighted": {
+          "precision": 1.0,
+          "recall": 0.8087,
+          "accuracy": 0.9896
+        },
+        "interval": {
+          "precision": [
+            1.0,
+            1.0
+          ],
+          "recall": [
+            0.5714,
+            0.9857
+          ]
+        },
+        "errors": [
+          {
+            "id": "6aa8ff750324a1386ac653fa",
+            "kind": "fn",
+            "true": "46",
+            "predicted": null
+          },
+          {
+            "id": "6aa9033a0324a1386ac6585f",
+            "kind": "fn",
+            "true": "7/31",
+            "predicted": null
+          },
+          {
+            "id": "6aa901480324a1386ac65647",
+            "kind": "fn",
+            "true": "233",
+            "predicted": null
+          },
+          {
+            "id": "6aa9011f0324a1386ac65608",
+            "kind": "fn",
+            "true": "206",
+            "predicted": null
+          }
+        ]
+      },
+      "alley": {
+        "n": 199,
+        "counts": {
+          "tn": 196,
+          "tp": 3
+        },
+        "sample": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "accuracy": 1.0
+        },
+        "weighted": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "accuracy": 1.0
+        },
+        "interval": {
+          "precision": [
+            1.0,
+            1.0
+          ],
+          "recall": [
+            1.0,
+            1.0
+          ]
+        },
+        "errors": []
+      }
+    }
+  },
+  "published_evaluation": {
+    "labelled": 200,
+    "labelers": {
+      "ai-claude": 200
+    },
+    "fields": {
+      "province": {
+        "n": 200,
+        "counts": {
+          "tp": 199,
+          "wrong": 1
+        },
+        "sample": {
+          "precision": 0.995,
+          "recall": 0.995,
+          "accuracy": 0.995
+        },
+        "weighted": {
+          "precision": 0.9995,
+          "recall": 0.9995,
+          "accuracy": 0.9995
+        },
+        "interval": {
+          "precision": [
+            0.9986,
+            1.0
+          ],
+          "recall": [
+            0.9986,
+            1.0
+          ]
+        },
+        "errors": [
+          {
+            "id": "6aa909130324a1386ac65cea",
+            "kind": "wrong",
+            "true": "Hải Phòng",
+            "predicted": "Hà Nội"
+          }
+        ]
+      },
+      "district": {
+        "n": 198,
+        "counts": {
+          "tp": 185,
+          "wrong": 13
+        },
+        "sample": {
+          "precision": 0.9343,
+          "recall": 0.9343,
+          "accuracy": 0.9343
+        },
+        "weighted": {
+          "precision": 0.9804,
+          "recall": 0.9804,
+          "accuracy": 0.9804
+        },
+        "interval": {
+          "precision": [
+            0.958,
+            0.9961
+          ],
+          "recall": [
+            0.958,
+            0.9961
+          ]
+        },
+        "errors": [
+          {
+            "id": "6aa90d810324a1386ac6604c",
+            "kind": "wrong",
+            "true": "6",
+            "predicted": "Bình Tân"
+          },
+          {
+            "id": "6aa8eea20324a1386ac6521d",
+            "kind": "wrong",
+            "true": "Bàu Bàng",
+            "predicted": "Bến Cát"
+          },
+          {
+            "id": "6aa909130324a1386ac65cea",
+            "kind": "wrong",
+            "true": "Hồng Bàng",
+            "predicted": "Hoàn Kiếm"
+          },
+          {
+            "id": "6aa90d5a0324a1386ac6602d",
+            "kind": "wrong",
+            "true": "7",
+            "predicted": "Nhà Bè"
+          },
+          {
+            "id": "6aa90b7b0324a1386ac65ebd",
+            "kind": "wrong",
+            "true": "11",
+            "predicted": "12"
+          },
+          {
+            "id": "6aa901f60324a1386ac65723",
+            "kind": "wrong",
+            "true": "Gò Vấp",
+            "predicted": "12"
+          },
+          {
+            "id": "6aa8f48d0324a1386ac65274",
+            "kind": "wrong",
+            "true": "Gò Vấp",
+            "predicted": "Phú Nhuận"
+          },
+          {
+            "id": "6aa906f70324a1386ac65b41",
+            "kind": "wrong",
+            "true": "Biên Hòa",
+            "predicted": "Long Thành"
+          },
+          {
+            "id": "6aa901f70324a1386ac65726",
+            "kind": "wrong",
+            "true": "Tân Uyên",
+            "predicted": "Dĩ An"
+          },
+          {
+            "id": "6aa8ede00324a1386ac65178",
+            "kind": "wrong",
+            "true": "Bàu Bàng",
+            "predicted": "Bến Cát"
+          },
+          {
+            "id": "6aa90dc00324a1386ac66081",
+            "kind": "wrong",
+            "true": "Quốc Oai",
+            "predicted": "Thạch Thất"
+          },
+          {
+            "id": "6aa90e9d0324a1386ac66123",
+            "kind": "wrong",
+            "true": "Bàu Bàng",
+            "predicted": "Bến Cát"
+          },
+          {
+            "id": "6aa8ffa70324a1386ac65444",
+            "kind": "wrong",
+            "true": "Thuận An",
+            "predicted": "Dĩ An"
+          }
+        ]
+      },
+      "ward": {
+        "n": 193,
+        "counts": {
+          "tp": 164,
+          "wrong": 20,
+          "fn": 7,
+          "tn": 2
+        },
+        "sample": {
+          "precision": 0.8913,
+          "recall": 0.8586,
+          "accuracy": 0.8601
+        },
+        "weighted": {
+          "precision": 0.9619,
+          "recall": 0.9389,
+          "accuracy": 0.939
+        },
+        "interval": {
+          "precision": [
+            0.931,
+            0.9857
+          ],
+          "recall": [
+            0.8942,
+            0.9734
+          ]
+        },
+        "errors": [
+          {
+            "id": "6aa90d810324a1386ac6604c",
+            "kind": "wrong",
+            "true": "?",
+            "predicted": "An Lạc"
+          },
+          {
+            "id": "6aa8ffa30324a1386ac6543f",
+            "kind": "wrong",
+            "true": "Lưu Phương",
+            "predicted": "Phát Diệm"
+          },
+          {
+            "id": "6aa8eea20324a1386ac6521d",
+            "kind": "fn",
+            "true": "Trừ Văn Thố",
+            "predicted": null
+          },
+          {
+            "id": "6aa90f630324a1386ac661c5",
+            "kind": "wrong",
+            "true": "An Hòa",
+            "predicted": "Long Bình Tân"
+          },
+          {
+            "id": "6aa90d5a0324a1386ac6602d",
+            "kind": "wrong",
+            "true": "Bình Thuận",
+            "predicted": "Nhà Bè"
+          },
+          {
+            "id": "6aa9016d0324a1386ac6567c",
+            "kind": "wrong",
+            "true": "Vạn Mỹ",
+            "predicted": "Máy Chai"
+          },
+          {
+            "id": "6aa90bd20324a1386ac65f03",
+            "kind": "fn",
+            "true": "Phúc Đồng",
+            "predicted": null
+          },
+          {
+            "id": "6aa90b7b0324a1386ac65ebd",
+            "kind": "wrong",
+            "true": "?",
+            "predicted": "Thạnh Lộc"
+          },
+          {
+            "id": "6aa90c8a0324a1386ac65f97",
+            "kind": "wrong",
+            "true": "Phú Hữu",
+            "predicted": "Long Trường"
+          },
+          {
+            "id": "6aa90cff0324a1386ac65fe3",
+            "kind": "wrong",
+            "true": "Xuân Thới Thượng",
+            "predicted": "Bà Điểm"
+          },
+          {
+            "id": "6aa90af20324a1386ac65e5f",
+            "kind": "wrong",
+            "true": "10",
+            "predicted": "4"
+          },
+          {
+            "id": "6aa901f60324a1386ac65723",
+            "kind": "wrong",
+            "true": "?",
+            "predicted": "Đông Hưng Thuận"
+          },
+          {
+            "id": "6aa8ffc10324a1386ac65462",
+            "kind": "wrong",
+            "true": "Hồng Hải",
+            "predicted": "Hồng Hà"
+          },
+          {
+            "id": "6aa8f48d0324a1386ac65274",
+            "kind": "wrong",
+            "true": "13",
+            "predicted": "11"
+          },
+          {
+            "id": "6aa906f70324a1386ac65b41",
+            "kind": "fn",
+            "true": "Phước Tân",
+            "predicted": null
+          },
+          {
+            "id": "6aa90a890324a1386ac65e09",
+            "kind": "wrong",
+            "true": "Phước Tân",
+            "predicted": "Long Bình Tân"
+          },
+          {
+            "id": "6aa90f290324a1386ac66196",
+            "kind": "wrong",
+            "true": "Phú Trung",
+            "predicted": "Hòa Thạnh"
+          },
+          {
+            "id": "6aa901f70324a1386ac65726",
+            "kind": "wrong",
+            "true": "?",
+            "predicted": "Đông Hòa"
+          },
+          {
+            "id": "6aa90eed0324a1386ac66163",
+            "kind": "fn",
+            "true": "Tân Kim",
+            "predicted": null
+          },
+          {
+            "id": "6aa902ea0324a1386ac6581f",
+            "kind": "wrong",
+            "true": "Tân Bình",
+            "predicted": "Lê Thanh Nghị"
+          },
+          {
+            "id": "6aa8ede00324a1386ac65178",
+            "kind": "fn",
+            "true": "Trừ Văn Thố",
+            "predicted": null
+          },
+          {
+            "id": "6aa90dc00324a1386ac66081",
+            "kind": "fn",
+            "true": "Phú Cát",
+            "predicted": null
+          },
+          {
+            "id": "6aa90a8c0324a1386ac65e0c",
+            "kind": "wrong",
+            "true": "Long Bình",
+            "predicted": "Bình Thọ"
+          },
+          {
+            "id": "6aa9004a0324a1386ac65502",
+            "kind": "wrong",
+            "true": "Đức Lập Hạ",
+            "predicted": "An Ninh Đông"
+          },
+          {
+            "id": "6aa905900324a1386ac65a2e",
+            "kind": "wrong",
+            "true": "Tam Bình",
+            "predicted": "Bình Chiểu"
+          },
+          {
+            "id": "6aa90e9d0324a1386ac66123",
+            "kind": "fn",
+            "true": "Trừ Văn Thố",
+            "predicted": null
+          },
+          {
+            "id": "6aa90a340324a1386ac65dc2",
+            "kind": "wrong",
+            "true": "Đại Đình",
+            "predicted": "Tam Quan"
+          }
+        ]
+      },
+      "street": {
+        "n": 190,
+        "counts": {
+          "tn": 96,
+          "fn": 22,
+          "tp": 72
+        },
+        "sample": {
+          "precision": 1.0,
+          "recall": 0.766,
+          "accuracy": 0.8842
+        },
+        "weighted": {
+          "precision": 1.0,
+          "recall": 0.7333,
+          "accuracy": 0.8639
+        },
+        "interval": {
+          "precision": [
+            1.0,
+            1.0
+          ],
+          "recall": [
+            0.6262,
+            0.837
+          ]
+        },
+        "errors": [
+          {
+            "id": "6aa9011b0324a1386ac65603",
+            "kind": "fn",
+            "true": "Lê Quý Đôn",
+            "predicted": null
+          },
+          {
+            "id": "6aa8ffa30324a1386ac6543f",
+            "kind": "fn",
+            "true": "QL 10",
+            "predicted": null
+          },
+          {
+            "id": "6aa900d30324a1386ac655a9",
+            "kind": "fn",
+            "true": "Tam Trinh",
+            "predicted": null
+          },
+          {
+            "id": "6aa909810324a1386ac65d2f",
+            "kind": "fn",
+            "true": "Lê Thị Bạch Cát",
+            "predicted": null
+          },
+          {
+            "id": "6aa90b7b0324a1386ac65ebd",
+            "kind": "fn",
+            "true": "Lạc Long Quân",
+            "predicted": null
+          },
+          {
+            "id": "6aa8f4b70324a1386ac652b2",
+            "kind": "fn",
+            "true": "QL 37",
+            "predicted": null
+          },
+          {
+            "id": "6aa907cc0324a1386ac65bde",
+            "kind": "fn",
+            "true": "Nguyễn Văn Linh|Nguyễn Hữu Thọ",
+            "predicted": null
+          },
+          {
+            "id": "6aa9083c0324a1386ac65c3b",
+            "kind": "fn",
+            "true": "Nguyễn Văn Linh|Nguyễn Hữu Thọ",
+            "predicted": null
+          },
+          {
+            "id": "6aa910080324a1386ac6624a",
+            "kind": "fn",
+            "true": "Huỳnh Tấn Phát",
+            "predicted": null
+          },
+          {
+            "id": "6aa90e4b0324a1386ac660f4",
+            "kind": "fn",
+            "true": "Nguyễn Du",
+            "predicted": null
+          },
+          {
+            "id": "6aa908d60324a1386ac65cb9",
+            "kind": "fn",
+            "true": "Cách Mạng Tháng Tám|CMT8",
+            "predicted": null
+          },
+          {
+            "id": "6aa9033a0324a1386ac6585f",
+            "kind": "fn",
+            "true": "Nguyễn Đăng Sở",
+            "predicted": null
+          },
+          {
+            "id": "6aa90eed0324a1386ac66163",
+            "kind": "fn",
+            "true": "QL 50",
+            "predicted": null
+          },
+          {
+            "id": "6aa9015f0324a1386ac65668",
+            "kind": "fn",
+            "true": "ĐH 507",
+            "predicted": null
+          },
+          {
+            "id": "6aa904020324a1386ac658fe",
+            "kind": "fn",
+            "true": "Nguyễn Lương Bằng",
+            "predicted": null
+          },
+          {
+            "id": "6aa90da70324a1386ac6606c",
+            "kind": "fn",
+            "true": "30/4|HL 30/4",
+            "predicted": null
+          },
+          {
+            "id": "6aa90d510324a1386ac66025",
+            "kind": "fn",
+            "true": "Huỳnh Tấn Phát",
+            "predicted": null
+          },
+          {
+            "id": "6aa909db0324a1386ac65d7a",
+            "kind": "fn",
+            "true": "Bùi Đình Túy",
+            "predicted": null
+          },
+          {
+            "id": "6aa8f50c0324a1386ac65325",
+            "kind": "fn",
+            "true": "Bà Huyện Thanh Quan",
+            "predicted": null
+          },
+          {
+            "id": "6aa909a80324a1386ac65d4e",
+            "kind": "fn",
+            "true": "Ngô Quyền",
+            "predicted": null
+          },
+          {
+            "id": "6aa8ffed0324a1386ac6549a",
+            "kind": "fn",
+            "true": "Hồ Sen",
+            "predicted": null
+          },
+          {
+            "id": "6aa9068a0324a1386ac65ae9",
+            "kind": "fn",
+            "true": "Tạ Quang Bửu",
+            "predicted": null
+          }
+        ]
+      },
+      "house_number": {
+        "n": 199,
+        "counts": {
+          "tn": 184,
+          "tp": 11,
+          "fn": 4
+        },
+        "sample": {
+          "precision": 1.0,
+          "recall": 0.7333,
+          "accuracy": 0.9799
+        },
+        "weighted": {
+          "precision": 1.0,
+          "recall": 0.8087,
+          "accuracy": 0.9896
+        },
+        "interval": {
+          "precision": [
+            1.0,
+            1.0
+          ],
+          "recall": [
+            0.5714,
+            0.9857
+          ]
+        },
+        "errors": [
+          {
+            "id": "6aa8ff750324a1386ac653fa",
+            "kind": "fn",
+            "true": "46",
+            "predicted": null
+          },
+          {
+            "id": "6aa9033a0324a1386ac6585f",
+            "kind": "fn",
+            "true": "7/31",
+            "predicted": null
+          },
+          {
+            "id": "6aa901480324a1386ac65647",
+            "kind": "fn",
+            "true": "233",
+            "predicted": null
+          },
+          {
+            "id": "6aa9011f0324a1386ac65608",
+            "kind": "fn",
+            "true": "206",
+            "predicted": null
+          }
+        ]
+      },
+      "alley": {
+        "n": 199,
+        "counts": {
+          "tn": 196,
+          "tp": 3
+        },
+        "sample": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "accuracy": 1.0
+        },
+        "weighted": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "accuracy": 1.0
+        },
+        "interval": {
+          "precision": [
+            1.0,
+            1.0
+          ],
+          "recall": [
+            1.0,
+            1.0
+          ]
+        },
+        "errors": []
+      }
+    }
+  },
+  "status": "published",
+  "samples": [
+    "/Users/vthai/Documents/NCKH/extraction/data/labeled/crawl_20261124_150635_sample_200.csv"
+  ]
+}

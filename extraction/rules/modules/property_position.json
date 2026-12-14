@@ -1,0 +1,187 @@
+{
+  "field": "property_position",
+  "version": 13,
+  "policy": {
+    "priority": 50,
+    "ignore_case": true,
+    "selection": "first",
+    "on_overlap": "skip",
+    "context": {
+      "before_chars": 0,
+      "delimiters": [],
+      "require_any": [],
+      "exclude_any": []
+    }
+  },
+  "rules": [
+    {
+      "id": "property_position_f7ce620706",
+      "field": "property_position",
+      "regex": "Lô\\s*[:\\-]?\\s*(góc)",
+      "normalizer": "text",
+      "enabled": true,
+      "version": 1,
+      "evidence_ids": [],
+      "source_ids": [
+        "6aa8ee320324a1386ac651b4"
+      ],
+      "created_at": "2026-10-20T16:00:05.336235+00:00"
+    },
+    {
+      "id": "property_position_4bbd271cb9",
+      "field": "property_position",
+      "regex": "sở\\s*hữu\\s*[:\\-]?\\s*(hai\\ mặt\\ tiền\\ trước\\ sau)",
+      "normalizer": "text",
+      "enabled": true,
+      "version": 1,
+      "evidence_ids": [],
+      "source_ids": [
+        "6aa8ee380324a1386ac651bb"
+      ],
+      "created_at": "2026-10-20T16:02:27.747139+00:00"
+    },
+    {
+      "id": "property_position_a5e1f9c9dc",
+      "field": "property_position",
+      "regex": "nằm\\s*ở\\s*[:\\-]?\\s*(căn\\ góc)",
+      "normalizer": "text",
+      "enabled": true,
+      "version": 1,
+      "evidence_ids": [],
+      "source_ids": [
+        "6aa8ee620324a1386ac651e1"
+      ],
+      "created_at": "2026-10-20T16:14:08.616221+00:00"
+    },
+    {
+      "id": "property_position_167f050108",
+      "field": "property_position",
+      "regex": "Nằm\\s*tại\\s*[:\\-]?\\s*(trung\\ tâm)",
+      "normalizer": "text",
+      "enabled": true,
+      "version": 1,
+      "evidence_ids": [],
+      "source_ids": [
+        "6aa8ee6b0324a1386ac651ea"
+      ],
+      "created_at": "2026-10-20T16:16:57.052914+00:00"
+    },
+    {
+      "id": "property_position_413bf9c1da",
+      "field": "property_position",
+      "regex": "Căn\\s*[:\\-]?\\s*(góc)",
+      "normalizer": "text",
+      "enabled": true,
+      "version": 1,
+      "evidence_ids": [],
+      "source_ids": [
+        "6aa8ee9c0324a1386ac65217"
+      ],
+      "created_at": "2026-10-20T16:32:00.701261+00:00"
+    },
+    {
+      "id": "property_position_cd66f93ca6",
+      "field": "property_position",
+      "regex": "khu\\s*[:\\-]?\\s*(phân\\ lô)",
+      "normalizer": "text",
+      "enabled": true,
+      "version": 1,
+      "evidence_ids": [],
+      "source_ids": [
+        "6aa8ee9e0324a1386ac65219"
+      ],
+      "created_at": "2026-10-20T16:32:37.233034+00:00"
+    },
+    {
+      "id": "property_position_57c7c054fc",
+      "field": "property_position",
+      "regex": "ngay\\s*[:\\-]?\\s*(trung\\ tâm)",
+      "normalizer": "text",
+      "enabled": true,
+      "version": 1,
+      "evidence_ids": [],
+      "source_ids": [
+        "6aa8eea20324a1386ac6521d"
+      ],
+      "created_at": "2026-10-20T16:33:58.464376+00:00"
+    },
+    {
+      "id": "property_position_7f33a280a0",
+      "field": "property_position",
+      "regex": "ĐỐI\\s*DIỆN\\s*[:\\-]?\\s*(VƯỜN\\ HOA)",
+      "normalizer": "text",
+      "enabled": true,
+      "version": 1,
+      "evidence_ids": [],
+      "source_ids": [
+        "6aa8eeb10324a1386ac6522a"
+      ],
+      "created_at": "2026-10-20T16:37:55.670533+00:00"
+    },
+    {
+      "id": "property_position_52a51c9e77",
+      "field": "property_position",
+      "regex": "sát\\s*[:\\-]?\\s*(góc)",
+      "normalizer": "text",
+      "enabled": true,
+      "version": 1,
+      "evidence_ids": [],
+      "source_ids": [
+        "6aa8eec20324a1386ac65234"
+      ],
+      "created_at": "2026-10-20T16:41:08.577288+00:00"
+    },
+    {
+      "id": "property_position_552be226d0",
+      "field": "property_position",
+      "regex": "đối\\s*diện\\s*[:\\-]?\\s*(trường\\ học)",
+      "normalizer": "text",
+      "enabled": true,
+      "version": 1,
+      "evidence_ids": [],
+      "source_ids": [
+        "6aa8eec80324a1386ac6523b"
+      ],
+      "created_at": "2026-10-20T16:43:21.184865+00:00"
+    },
+    {
+      "id": "property_position_4a0c1ad356",
+      "field": "property_position",
+      "regex": "Căn\\s*hộ\\s*[:\\-]?\\s*(góc)",
+      "normalizer": "text",
+      "enabled": true,
+      "version": 1,
+      "evidence_ids": [],
+      "source_ids": [
+        "6aa8f4820324a1386ac65262"
+      ],
+      "created_at": "2026-10-20T16:55:24.524807+00:00"
+    },
+    {
+      "id": "property_position_ea4b9c7f88",
+      "field": "property_position",
+      "regex": "đặc\\s*điểm\\s*[:\\-]?\\s*(nở\\ hậu\\ nhẹ)",
+      "normalizer": "text",
+      "enabled": true,
+      "version": 1,
+      "evidence_ids": [],
+      "source_ids": [
+        "6aa8f48d0324a1386ac65274"
+      ],
+      "created_at": "2026-10-20T17:01:22.731252+00:00"
+    },
+    {
+      "id": "property_position_d34bcd67eb",
+      "field": "property_position",
+      "regex": "đối\\s*diện\\s*[:\\-]?\\s*(trung\\ tâm)",
+      "normalizer": "text",
+      "enabled": true,
+      "version": 1,
+      "evidence_ids": [],
+      "source_ids": [
+        "6aa8f49a0324a1386ac65288"
+      ],
+      "created_at": "2026-10-20T17:07:47.968848+00:00"
+    }
+  ]
+}

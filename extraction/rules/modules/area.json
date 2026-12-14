@@ -1,0 +1,67 @@
+{
+  "field": "area",
+  "version": 3,
+  "rules": [
+    {
+      "id": "area_dt_m2",
+      "field": "area",
+      "regex": "\\bDT\\s*[:：]?\\s*(\\d+(?:[.,]\\d+)?)\\s*(?:m2|m²)\\b",
+      "normalizer": "float",
+      "enabled": true,
+      "version": 1,
+      "policy": {
+        "priority": 75,
+        "ignore_case": true,
+        "selection": "first",
+        "on_overlap": "skip",
+        "context": {
+          "before_chars": 0,
+          "delimiters": [],
+          "require_any": [],
+          "exclude_any": []
+        }
+      }
+    },
+    {
+      "id": "area_label_m2",
+      "field": "area",
+      "regex": "\\bDiện\\s*tích\\s*[:：]\\s*(\\d+(?:[.,]\\d+)?)\\s*(?:m2|m²)\\b",
+      "normalizer": "float",
+      "enabled": true,
+      "version": 1,
+      "policy": {
+        "priority": 85,
+        "ignore_case": true,
+        "selection": "first",
+        "on_overlap": "skip",
+        "context": {
+          "before_chars": 0,
+          "delimiters": [],
+          "require_any": [],
+          "exclude_any": []
+        }
+      }
+    },
+    {
+      "id": "area_m2",
+      "field": "area",
+      "regex": "(\\d+(?:[.,]\\d+)?)\\s*(?:m2|m²)\\b",
+      "normalizer": "float",
+      "confidence": 0.95,
+      "enabled": true,
+      "version": 1
+    }
+  ],
+  "policy": {
+    "priority": 50,
+    "ignore_case": true,
+    "selection": "first",
+    "on_overlap": "skip",
+    "context": {
+      "before_chars": 0,
+      "delimiters": [],
+      "require_any": [],
+      "exclude_any": []
+    }
+  }
+}

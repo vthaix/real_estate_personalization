@@ -1,0 +1,242 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:nckh:real-estate:rule-module:v1",
+  "title": "Rule module",
+  "type": "object",
+  "required": [
+    "field",
+    "version",
+    "rules",
+    "policy"
+  ],
+  "properties": {
+    "field": {
+      "enum": [
+        "price",
+        "deposit",
+        "area",
+        "bedroom",
+        "bathroom",
+        "floor_count",
+        "frontage_width",
+        "direction",
+        "legal_status",
+        "district",
+        "ward",
+        "street",
+        "house_number",
+        "house_type",
+        "property_position",
+        "road_width"
+      ]
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "rules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "field",
+          "regex",
+          "normalizer"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "field": {
+            "enum": [
+              "price",
+              "deposit",
+              "area",
+              "bedroom",
+              "bathroom",
+              "floor_count",
+              "frontage_width",
+              "direction",
+              "legal_status",
+              "district",
+              "ward",
+              "street",
+              "house_number",
+              "house_type",
+              "property_position",
+              "road_width"
+            ]
+          },
+          "regex": {
+            "type": "string"
+          },
+          "normalizer": {
+            "enum": [
+              "integer",
+              "float",
+              "unit_sum",
+              "text"
+            ]
+          },
+          "confidence": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "enabled": {
+            "type": "boolean"
+          },
+          "version": {
+            "type": "integer"
+          },
+          "evidence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "created_at": {
+            "type": "string"
+          },
+          "source_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "policy": {
+            "$ref": "#/$defs/policy"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "normalizers": {
+      "type": "object",
+      "properties": {
+        "unit_sum": {
+          "type": "object",
+          "required": [
+            "component_regex",
+            "value_regex",
+            "unit_multipliers"
+          ],
+          "properties": {
+            "component_regex": {
+              "type": "string"
+            },
+            "value_regex": {
+              "type": "string"
+            },
+            "unit_multipliers": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "policy": {
+      "$ref": "#/$defs/policy"
+    },
+    "learning": {
+      "$ref": "#/$defs/learning"
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "policy": {
+      "type": "object",
+      "required": [
+        "priority",
+        "ignore_case",
+        "selection",
+        "on_overlap",
+        "context"
+      ],
+      "properties": {
+        "priority": {
+          "type": "integer"
+        },
+        "ignore_case": {
+          "type": "boolean"
+        },
+        "selection": {
+          "enum": [
+            "first",
+            "last"
+          ]
+        },
+        "on_overlap": {
+          "enum": [
+            "skip",
+            "allow"
+          ]
+        },
+        "context": {
+          "type": "object",
+          "required": [
+            "before_chars",
+            "delimiters",
+            "require_any",
+            "exclude_any"
+          ],
+          "properties": {
+            "before_chars": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "delimiters": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "require_any": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "exclude_any": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "learning": {
+      "type": "object",
+      "properties": {
+        "value_patterns": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "separator_regex": {
+          "type": "string"
+        },
+        "keyword_space_regex": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

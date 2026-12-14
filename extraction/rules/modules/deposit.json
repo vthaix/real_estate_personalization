@@ -1,0 +1,52 @@
+{
+  "field": "deposit",
+  "version": 2,
+  "rules": [
+    {
+      "id": "deposit_amount",
+      "field": "deposit",
+      "regex": "(?:cọc|đặt cọc)\\s*(?:trước)?\\s*[:\\-]?\\s*(\\d+(?:[.,]\\d+)?\\s*(?:tỷ|ty|triệu|tr)(?:\\s*\\d+(?:[.,]\\d+)?\\s*(?:triệu|tr))?)\\b",
+      "normalizer": "unit_sum",
+      "confidence": 0.95,
+      "enabled": true,
+      "version": 1
+    },
+    {
+      "id": "deposit_c4fb4baf73",
+      "field": "deposit",
+      "regex": "Booking\\s*chỉ\\s*[:\\-]?\\s*(\\d+(?:[.,]\\d+)?\\s*(?:tỷ|ty|triệu|tr)(?:\\s*\\d+(?:[.,]\\d+)?\\s*(?:triệu|tr))?)",
+      "normalizer": "unit_sum",
+      "enabled": true,
+      "version": 1,
+      "evidence_ids": [],
+      "source_ids": [
+        "6aa8f47c0324a1386ac6525a"
+      ],
+      "created_at": "2026-10-20T16:52:44.064631+00:00"
+    }
+  ],
+  "normalizers": {
+    "unit_sum": {
+      "component_regex": "(?P<amount>\\d+(?:[.,]\\d+)?)\\s*(?P<unit>tỷ|ty|triệu|tr)",
+      "value_regex": "\\d+(?:[.,]\\d+)?\\s*(?:tỷ|ty|triệu|tr)(?:\\s*\\d+(?:[.,]\\d+)?\\s*(?:triệu|tr))?",
+      "unit_multipliers": {
+        "tỷ": 1000000000,
+        "ty": 1000000000,
+        "triệu": 1000000,
+        "tr": 1000000
+      }
+    }
+  },
+  "policy": {
+    "priority": 100,
+    "ignore_case": true,
+    "selection": "first",
+    "on_overlap": "skip",
+    "context": {
+      "before_chars": 0,
+      "delimiters": [],
+      "require_any": [],
+      "exclude_any": []
+    }
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "fields": {
+    "price": {
+      "type": "money",
+      "unit": "VND"
+    },
+    "deposit": {
+      "type": "money",
+      "unit": "VND",
+      "auxiliary": true
+    },
+    "area": {
+      "type": "number",
+      "unit": "m2"
+    },
+    "bedroom": {
+      "type": "integer"
+    },
+    "bathroom": {
+      "type": "integer"
+    },
+    "floor_count": {
+      "type": "integer"
+    },
+    "frontage_width": {
+      "type": "number",
+      "unit": "m"
+    },
+    "direction": {
+      "type": "string"
+    },
+    "legal_status": {
+      "type": "string"
+    },
+    "province": {
+      "type": "string",
+      "learnable": false
+    },
+    "district": {
+      "type": "string",
+      "learnable": false
+    },
+    "ward": {
+      "type": "string",
+      "learnable": false
+    },
+    "province_code": {
+      "type": "string",
+      "learnable": false
+    },
+    "district_code": {
+      "type": "string",
+      "learnable": false
+    },
+    "ward_code": {
+      "type": "string",
+      "learnable": false
+    },
+    "new_province": {
+      "type": "string",
+      "learnable": false
+    },
+    "new_province_code": {
+      "type": "string",
+      "learnable": false
+    },
+    "new_ward": {
+      "type": "string",
+      "learnable": false
+    },
+    "new_ward_code": {
+      "type": "string",
+      "learnable": false
+    },
+    "new_address_method": {
+      "type": "string",
+      "learnable": false
+    },
+    "new_ward_candidates": {
+      "type": "string",
+      "learnable": false
+    },
+    "full_address_old": {
+      "type": "string",
+      "learnable": false
+    },
+    "full_address_new": {
+      "type": "string",
+      "learnable": false
+    },
+    "street": {
+      "type": "string",
+      "learnable": false
+    },
+    "house_number": {
+      "type": "string",
+      "learnable": false
+    },
+    "alley": {
+      "type": "string",
+      "learnable": false
+    },
+    "house_type": {
+      "type": "string"
+    },
+    "property_position": {
+      "type": "string"
+    },
+    "road_width": {
+      "type": "number",
+      "unit": "m"
+    }
+  }
+}

@@ -1,0 +1,224 @@
+{
+  "field": "frontage_width",
+  "version": 25,
+  "rules": [
+    {
+      "id": "frontage_label_rong_m",
+      "field": "frontage_width",
+      "regex": "\\bmặt\\s*tiền\\s*rộng\\s*[:：]?\\s*(\\d+(?:[.,]\\d+)?)\\s*m\\b",
+      "normalizer": "float",
+      "enabled": true,
+      "version": 1,
+      "policy": {
+        "priority": 83,
+        "ignore_case": true,
+        "selection": "first",
+        "on_overlap": "skip",
+        "context": {
+          "before_chars": 0,
+          "delimiters": [],
+          "require_any": [],
+          "exclude_any": []
+        }
+      }
+    },
+    {
+      "id": "frontage_width_length_pair",
+      "field": "frontage_width",
+      "regex": "\\b(?:nền\\s*đất|mặt\\s*tiền\\s*đất|chiều)\\s*rộng\\s*[:：]?\\s*(\\d+(?:[.,]\\d+)?)\\s*m\\s*[,;]?\\s*(?:dài|chiều\\s*dài)\\b",
+      "normalizer": "float",
+      "enabled": true,
+      "version": 1,
+      "policy": {
+        "priority": 81,
+        "ignore_case": true,
+        "selection": "first",
+        "on_overlap": "skip",
+        "context": {
+          "before_chars": 0,
+          "delimiters": [],
+          "require_any": [],
+          "exclude_any": []
+        }
+      }
+    },
+    {
+      "id": "frontage_lot_dimensions",
+      "field": "frontage_width",
+      "regex": "\\b(?:diện\\s*tích|kích\\s*thước|đất\\s*nền)\\s*[:：]?\\s*(\\d{1,2}(?:[.,]\\d+)?)\\s*[x×*]\\s*\\d+(?:[.,]\\d+)?(?=\\s*(?:m\\b|=\\s*\\d+(?:[.,]\\d+)?\\s*(?:m2|m²)\\b))",
+      "normalizer": "float",
+      "enabled": true,
+      "version": 1,
+      "policy": {
+        "priority": 82,
+        "ignore_case": true,
+        "selection": "first",
+        "on_overlap": "skip",
+        "context": {
+          "before_chars": 0,
+          "delimiters": [],
+          "require_any": [],
+          "exclude_any": []
+        }
+      }
+    },
+    {
+      "id": "frontage_mt_m",
+      "field": "frontage_width",
+      "regex": "\\b(?:MT|mặt\\s*tiền|ngang)\\s*[:：]?\\s*(\\d{1,2}(?:[.,]\\d+)?)\\s*m\\b",
+      "normalizer": "float",
+      "enabled": true,
+      "version": 1,
+      "policy": {
+        "priority": 80,
+        "ignore_case": true,
+        "selection": "first",
+        "on_overlap": "skip",
+        "context": {
+          "before_chars": 0,
+          "delimiters": [],
+          "require_any": [],
+          "exclude_any": []
+        }
+      }
+    },
+    {
+      "id": "frontage_m",
+      "field": "frontage_width",
+      "regex": "(?:\\bMT\\b|\\bmặt\\s*tiền\\b|\\bngang\\b)\\s*[:\\-]?\\s*(\\d{1,2}(?:[.,]\\d+)?)(?!\\d)\\s*m?\\b",
+      "normalizer": "float",
+      "confidence": 0.95,
+      "enabled": true,
+      "version": 1
+    },
+    {
+      "id": "frontage_width_18496aaf22",
+      "field": "frontage_width",
+      "regex": "mặt\\s*trước\\s*[:\\-]?\\s*(\\d+(?:[.,]\\d+)?)",
+      "normalizer": "float",
+      "enabled": true,
+      "version": 1,
+      "evidence_ids": [],
+      "source_ids": [
+        "demo-003"
+      ],
+      "created_at": "2026-10-20T09:45:07.742356+00:00"
+    },
+    {
+      "id": "frontage_width_982d19c475",
+      "field": "frontage_width",
+      "regex": "nền\\s*đất\\s*rộng\\s*[:\\-]?\\s*(\\d+(?:[.,]\\d+)?)",
+      "normalizer": "float",
+      "enabled": false,
+      "version": 1,
+      "evidence_ids": [],
+      "source_ids": [
+        "6aa8ede80324a1386ac6517f"
+      ],
+      "created_at": "2026-10-20T15:43:27.646275+00:00"
+    },
+    {
+      "id": "frontage_width_3b29df6365",
+      "field": "frontage_width",
+      "regex": "Diện\\s*tích\\s*mỗi\\s*lô\\s*là\\s*[:\\-]?\\s*(\\d+(?:[.,]\\d+)?)",
+      "normalizer": "float",
+      "enabled": false,
+      "version": 1,
+      "evidence_ids": [],
+      "source_ids": [
+        "6aa8ee160324a1386ac651a3"
+      ],
+      "created_at": "2026-10-20T15:54:15.737509+00:00"
+    },
+    {
+      "id": "frontage_width_4f37ebcdb5",
+      "field": "frontage_width",
+      "regex": "đất\\s*nền\\s*[:\\-]?\\s*(\\d+(?:[.,]\\d+)?)",
+      "normalizer": "float",
+      "enabled": false,
+      "version": 1,
+      "evidence_ids": [],
+      "source_ids": [
+        "6aa8ee220324a1386ac651a7"
+      ],
+      "created_at": "2026-10-20T15:55:32.673347+00:00"
+    },
+    {
+      "id": "frontage_width_8c70deeb3f",
+      "field": "frontage_width",
+      "regex": "dt\\s*[:\\-]?\\s*(\\d+(?:[.,]\\d+)?)",
+      "normalizer": "float",
+      "enabled": false,
+      "version": 1,
+      "evidence_ids": [],
+      "source_ids": [
+        "6aa8ee2c0324a1386ac651af"
+      ],
+      "created_at": "2026-10-20T15:58:07.768615+00:00"
+    },
+    {
+      "id": "frontage_width_4c107dabb7",
+      "field": "frontage_width",
+      "regex": "Diện\\s*tích\\s*lý\\s*tưởng\\s*[:\\-]?\\s*(\\d+(?:[.,]\\d+)?)",
+      "normalizer": "float",
+      "enabled": false,
+      "version": 1,
+      "evidence_ids": [],
+      "source_ids": [
+        "6aa8ee650324a1386ac651e4"
+      ],
+      "created_at": "2026-10-20T16:15:04.234336+00:00"
+    },
+    {
+      "id": "frontage_width_db3de8a9ab",
+      "field": "frontage_width",
+      "regex": "mặt\\s*tiền\\s*rộng\\s*hơn\\s*[:\\-]?\\s*(\\d+(?:[.,]\\d+)?)",
+      "normalizer": "float",
+      "enabled": true,
+      "version": 1,
+      "evidence_ids": [],
+      "source_ids": [
+        "6aa8eea50324a1386ac6521f"
+      ],
+      "created_at": "2026-10-20T16:34:34.707081+00:00"
+    },
+    {
+      "id": "frontage_width_936e52fc3a",
+      "field": "frontage_width",
+      "regex": "\\bmặt\\s*tiền\\s*rộng\\s*[:\\-]?\\s*(\\d+(?:[.,]\\d+)?)\\s*m\\b",
+      "normalizer": "float",
+      "enabled": false,
+      "version": 1,
+      "evidence_ids": [],
+      "source_ids": [
+        "6aa8eeae0324a1386ac65227"
+      ],
+      "created_at": "2026-10-20T16:36:56.310713+00:00"
+    },
+    {
+      "id": "frontage_width_25757b65c7",
+      "field": "frontage_width",
+      "regex": "diện\\s*tích\\s*[:\\-]?\\s*(\\d+(?:[.,]\\d+)?)",
+      "normalizer": "float",
+      "enabled": false,
+      "version": 1,
+      "evidence_ids": [],
+      "source_ids": [
+        "6aa8f47e0324a1386ac6525c"
+      ],
+      "created_at": "2026-10-20T16:53:25.431612+00:00"
+    }
+  ],
+  "policy": {
+    "priority": 50,
+    "ignore_case": true,
+    "selection": "first",
+    "on_overlap": "skip",
+    "context": {
+      "before_chars": 0,
+      "delimiters": [],
+      "require_any": [],
+      "exclude_any": []
+    }
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "field": "bathroom",
+  "version": 11,
+  "rules": [
+    {
+      "id": "bathroom_ve_sinh_after",
+      "field": "bathroom",
+      "regex": "(?<!\\w)(\\d{1,2})\\s*(?:nhà\\s*)?vệ\\s*sinh\\b",
+      "normalizer": "integer",
+      "enabled": true,
+      "version": 1,
+      "policy": {
+        "priority": 75,
+        "ignore_case": true,
+        "selection": "first",
+        "on_overlap": "skip",
+        "context": {
+          "before_chars": 0,
+          "delimiters": [],
+          "require_any": [],
+          "exclude_any": []
+        }
+      }
+    },
+    {
+      "id": "bathroom_nvs_wc_before",
+      "field": "bathroom",
+      "regex": "\\b(?:NVS|WC)\\s*[:：]?\\s*(\\d{1,2})(?!\\d)",
+      "normalizer": "integer",
+      "enabled": true,
+      "version": 1,
+      "policy": {
+        "priority": 74,
+        "ignore_case": true,
+        "selection": "first",
+        "on_overlap": "skip",
+        "context": {
+          "before_chars": 0,
+          "delimiters": [],
+          "require_any": [],
+          "exclude_any": []
+        }
+      }
+    },
+    {
+      "id": "bathroom_nvs_wc_after",
+      "field": "bathroom",
+      "regex": "(?<!\\w)(\\d{1,2})\\s*(?:NVS|WC)\\b",
+      "normalizer": "integer",
+      "enabled": true,
+      "version": 1,
+      "policy": {
+        "priority": 75,
+        "ignore_case": true,
+        "selection": "first",
+        "on_overlap": "skip",
+        "context": {
+          "before_chars": 0,
+          "delimiters": [],
+          "require_any": [],
+          "exclude_any": []
+        }
+      }
+    },
+    {
+      "id": "bathroom_label",
+      "field": "bathroom",
+      "regex": "\\b(?:Số\\s*toilet|Số\\s*WC|Số\\s*nhà\\s*vệ\\s*sinh)\\s*[:：]\\s*(\\d{1,2})(?!\\d)",
+      "normalizer": "integer",
+      "enabled": true,
+      "version": 1,
+      "policy": {
+        "priority": 85,
+        "ignore_case": true,
+        "selection": "first",
+        "on_overlap": "skip",
+        "context": {
+          "before_chars": 0,
+          "delimiters": [],
+          "require_any": [],
+          "exclude_any": []
+        }
+      }
+    },
+    {
+      "id": "bathroom_number",
+      "field": "bathroom",
+      "regex": "(\\d+)\\s*(?:wc|toilet|phòng\\s*tắm|nhà\\s*vệ\\s*sinh)\\b",
+      "normalizer": "integer",
+      "confidence": 0.95,
+      "enabled": true,
+      "version": 1
+    },
+    {
+      "id": "bathroom_dc6da6b3d2",
+      "field": "bathroom",
+      "regex": "vệ\\s*sinh\\s*riêng\\s*[:\\-]?\\s*(\\d+)",
+      "normalizer": "integer",
+      "enabled": true,
+      "version": 1,
+      "evidence_ids": [],
+      "source_ids": [
+        "demo-003"
+      ],
+      "created_at": "2026-10-20T09:45:07.747141+00:00"
+    },
+    {
+      "id": "bathroom_b7f078a9d9",
+      "field": "bathroom",
+      "regex": "(\\d+)\\s*[:\\-]?\\s*Số\\s*toilet",
+      "normalizer": "integer",
+      "enabled": false,
+      "version": 1,
+      "evidence_ids": [],
+      "source_ids": [
+        "6aa8edd60324a1386ac65171"
+      ],
+      "created_at": "2026-10-20T15:38:41.595455+00:00"
+    },
+    {
+      "id": "bathroom_db6b137958",
+      "field": "bathroom",
+      "regex": "(\\d+)\\s*[:\\-]?\\s*Vệ\\s*sinh",
+      "normalizer": "integer",
+      "enabled": false,
+      "version": 1,
+      "evidence_ids": [],
+      "source_ids": [
+        "6aa8eea10324a1386ac6521c"
+      ],
+      "created_at": "2026-10-20T16:33:36.310580+00:00"
+    },
+    {
+      "id": "bathroom_a775b896b9",
+      "field": "bathroom",
+      "regex": "Số\\s*toilet\\s*[:\\-]?\\s*(\\d+)",
+      "normalizer": "integer",
+      "enabled": true,
+      "version": 1,
+      "evidence_ids": [],
+      "source_ids": [
+        "6aa8eecb0324a1386ac6523e"
+      ],
+      "created_at": "2026-10-20T16:44:14.636032+00:00"
+    }
+  ],
+  "policy": {
+    "priority": 50,
+    "ignore_case": true,
+    "selection": "first",
+    "on_overlap": "skip",
+    "context": {
+      "before_chars": 0,
+      "delimiters": [],
+      "require_any": [],
+      "exclude_any": []
+    }
+  }
+}

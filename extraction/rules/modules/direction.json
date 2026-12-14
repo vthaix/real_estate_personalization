@@ -1,0 +1,92 @@
+{
+  "field": "direction",
+  "version": 6,
+  "rules": [
+    {
+      "id": "direction_name",
+      "field": "direction",
+      "regex": "hướng\\s*[:\\-]?\\s*(Đông\\s*Nam|Đông\\s*Bắc|Tây\\s*Nam|Tây\\s*Bắc|Đông|Tây|Nam|Bắc)\\b",
+      "normalizer": "text",
+      "confidence": 0.95,
+      "enabled": true,
+      "version": 1
+    },
+    {
+      "id": "direction_ebe3be11b1",
+      "field": "direction",
+      "regex": "Hướng\\s*[:\\-]?\\s*(biển)",
+      "normalizer": "text",
+      "enabled": true,
+      "version": 1,
+      "evidence_ids": [],
+      "source_ids": [
+        "6aa8ee060324a1386ac65197"
+      ],
+      "created_at": "2026-10-20T15:50:47.127837+00:00"
+    },
+    {
+      "id": "direction_bf0af78c9a",
+      "field": "direction",
+      "regex": "hướng\\s*[:\\-]?\\s*(thủy)",
+      "normalizer": "text",
+      "enabled": true,
+      "version": 1,
+      "evidence_ids": [],
+      "source_ids": [
+        "6aa8ee330324a1386ac651b5"
+      ],
+      "created_at": "2026-10-20T16:00:24.800814+00:00"
+    },
+    {
+      "id": "direction_6d2ddde58c",
+      "field": "direction",
+      "regex": "Hướng\\s*ban\\s*công\\s*[:\\-]?\\s*(Tây\\ \\-\\ Nam)",
+      "normalizer": "text",
+      "enabled": true,
+      "version": 1,
+      "evidence_ids": [],
+      "source_ids": [
+        "6aa8ee4c0324a1386ac651cd"
+      ],
+      "created_at": "2026-10-20T16:07:58.572940+00:00"
+    },
+    {
+      "id": "direction_af4d56f03a",
+      "field": "direction",
+      "regex": "Hướng\\s*ban\\s*công\\s*[:\\-]?\\s*(Tây\\ Nam)",
+      "normalizer": "text",
+      "enabled": true,
+      "version": 1,
+      "evidence_ids": [],
+      "source_ids": [
+        "6aa8eea10324a1386ac6521c"
+      ],
+      "created_at": "2026-10-20T16:33:36.329417+00:00"
+    },
+    {
+      "id": "direction_4a33090eb4",
+      "field": "direction",
+      "regex": "Hướng\\s*cửa\\s*chính\\s*[:\\-]?\\s*(Tây\\ Bắc)",
+      "normalizer": "text",
+      "enabled": true,
+      "version": 1,
+      "evidence_ids": [],
+      "source_ids": [
+        "6aa8f48d0324a1386ac65273"
+      ],
+      "created_at": "2026-10-20T17:00:58.147843+00:00"
+    }
+  ],
+  "policy": {
+    "priority": 50,
+    "ignore_case": true,
+    "selection": "first",
+    "on_overlap": "skip",
+    "context": {
+      "before_chars": 0,
+      "delimiters": [],
+      "require_any": [],
+      "exclude_any": []
+    }
+  }
+}
